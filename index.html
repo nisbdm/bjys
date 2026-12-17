@@ -6,19 +6,20 @@
   <title>ಭಾರತ ಜೋಡೋ ಯುವ ಸಂಘಗಳ ಬೈಲಾ - ಸಂಪಾದಿಸಬಹುದಾದ ಅರ್ಜಿ (BJYS Bye-law)</title>
   <!-- Tailwind CSS for responsive layout and UI controls -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Noto Sans Kannada for crisp official Kannada typography -->
+  <!-- Google Fonts: Multiple Kannada Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@400;500;600;700&family=Hind+Mysuru:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Tiro+Kannada&display=swap" rel="stylesheet" />
 
   <style>
     :root {
       --primary: #1e3a8a;
       --border-color: #1f2937;
+      --kannada-font: 'Noto Sans Kannada', 'Hind Mysuru', 'Baloo Tamma 2', 'Tiro Kannada', 'Nandi', 'KGP', sans-serif;
     }
 
     body {
-      font-family: 'Noto Sans Kannada', sans-serif;
+      font-family: var(--kannada-font);
       background-color: #e5e7eb;
       color: #111827;
       margin: 0;
@@ -286,6 +287,7 @@
       }
 
       body {
+        font-family: var(--kannada-font) !important;
         background: #ffffff !important;
         font-size: 11pt;
         line-height: 1.55;
@@ -396,6 +398,13 @@
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
+        <select id="kannadaFontSelect" title="ಕನ್ನಡ ಫಾಂಟ್ ಆಯ್ಕೆ" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-800 border border-amber-400/60 text-amber-200 focus:outline-none cursor-pointer">
+          <option value="'Noto Sans Kannada', sans-serif">ಫಾಂಟ್: Noto Sans Kannada</option>
+          <option value="'Hind Mysuru', sans-serif">ಫಾಂಟ್: Hind Mysuru</option>
+          <option value="'Baloo Tamma 2', sans-serif">ಫಾಂಟ್: Baloo Tamma 2</option>
+          <option value="'Tiro Kannada', serif">ಫಾಂಟ್: Tiro Kannada</option>
+          <option value="'Nandi', 'KGP', 'Noto Sans Kannada', sans-serif">ಫಾಂಟ್: Nandi / Classic</option>
+        </select>
         <button id="toggleQuickFillBtn" type="button" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-700 hover:bg-slate-600 transition cursor-pointer">
           ⚡ ತ್ವರಿತ ಮಾಹಿತಿ ಫಲಕ
         </button>
@@ -415,7 +424,7 @@
     <div id="quickFillPanel" class="bg-slate-800 border-t border-slate-700 px-4 py-4">
       <div class="max-w-6xl mx-auto">
         <p class="text-xs text-amber-200 mb-3">
-          💡 ಇಲ್ಲಿ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿದರೆ ಸಂಪೂರ್ಣ ದಾಖಲೆಯ ಎಲ್ಲಾ ವಿಭಾಗಗಳಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತದೆ.
+          💡 ಇಲ್ಲಿ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿದರೆ ಸಂಪೂರ್ಣ ದಾಖಲೆಯ ಎಲ್ಲಾ ವಿಭಾಗಗಳಲ್ಲಿ ಹಾಗೂ ಸದಸ್ಯರ ಪಟ್ಟಿ/ಸಹಿ ಕೋಷ್ಟಕಗಳಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತದೆ.
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
           <div class="sm:col-span-2 lg:col-span-4">
@@ -833,7 +842,7 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3 no-print">
-        <span class="text-xs text-gray-600">ಒಟ್ಟು 15 ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರ ಸಾಲನ್ನು ನೀಡಲಾಗಿದೆ. ಭಾವಚಿತ್ರದ ಬಾಕ್ಸ್ ಕ್ಲಿಕ್ ಮಾಡಿ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಬಹುದು.</span>
+        <span class="text-xs text-gray-600">ಇಲ್ಲಿ ನಮೂದಿಸಿದ ಸದಸ್ಯರ ವಿವರಗಳು ಎಲ್ಲಾ ಸಹಿ ಕೋಷ್ಟಕಗಳಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತವೆ.</span>
         <button id="addEcRowBtn" type="button" class="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer">
           + ಸದಸ್ಯರ ಸಾಲನ್ನು ಸೇರಿಸಿ
         </button>
@@ -927,7 +936,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'bjys_bylaw_draft_v3';
+      const STORAGE_KEY = 'bjys_bylaw_draft_v4';
       const DEFAULT_SOCIETY_NAME = 'KAKANUR-GP, BADAMI, BAGALKOTE - BHARATH JODO YUVA SANGHA';
       const DEFAULT_EC_COUNT = 15;
       const DEFAULT_MEMBER_COUNT = 25;
@@ -965,6 +974,16 @@
         document.getElementById('confirmModal').classList.remove('show');
       }
 
+      function applyKannadaFont(fontStack) {
+        const chosen = fontStack || "'Noto Sans Kannada', sans-serif";
+        document.documentElement.style.setProperty('--kannada-font', chosen);
+        document.body.style.fontFamily = chosen;
+        const selectEl = document.getElementById('kannadaFontSelect');
+        if (selectEl && selectEl.value !== chosen) {
+          selectEl.value = chosen;
+        }
+      }
+
       function syncAllByKey(key, val) {
         document.querySelectorAll(`[data-sync="${key}"]`).forEach((other) => {
           if (other.value !== val) {
@@ -994,6 +1013,24 @@
       function syncSignaturesFromEC() {
         const ecRows = document.querySelectorAll('#ecTableBody tr');
         const sigTables = document.querySelectorAll('.sig-table');
+        const totalRows = Math.max(ecRows.length, DEFAULT_EC_COUNT);
+
+        sigTables.forEach((table) => {
+          const tbody = table.querySelector('tbody');
+          if (tbody && tbody.children.length < totalRows) {
+            for (let i = tbody.children.length + 1; i <= totalRows; i++) {
+              const tr = document.createElement('tr');
+              tr.innerHTML = `
+                <td class="text-center font-medium">${i}</td>
+                <td><input type="text" class="table-input sig-name" data-row="${i}" placeholder="ಸದಸ್ಯರ ಹೆಸರು ಮತ್ತು ವಿಳಾಸ" /></td>
+                <td><input type="text" class="table-input sig-role" data-row="${i}" value="ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರು" /></td>
+                <td></td>
+              `;
+              tbody.appendChild(tr);
+            }
+          }
+        });
+
         ecRows.forEach((row, idx) => {
           const nameAddrVal = row.querySelector('.ec-name-addr')?.value || '';
           const roleVal = row.querySelector('.ec-role')?.value || '';
@@ -1119,6 +1156,8 @@
           }
         });
 
+        const fontStack = document.getElementById('kannadaFontSelect')?.value || "'Noto Sans Kannada', sans-serif";
+
         const ecMembers = [];
         document.querySelectorAll('#ecTableBody tr').forEach((row) => {
           const box = row.querySelector('.photo-box');
@@ -1145,11 +1184,15 @@
           });
         });
 
-        return { synced, ecMembers, members, savedAt: new Date().toISOString() };
+        return { synced, fontStack, ecMembers, members, savedAt: new Date().toISOString() };
       }
 
       function applyFormData(data) {
         if (!data) return;
+
+        if (data.fontStack) {
+          applyKannadaFont(data.fontStack);
+        }
 
         if (data.synced) {
           Object.entries(data.synced).forEach(([key, val]) => {
@@ -1206,6 +1249,7 @@
         document.querySelectorAll('input[type="text"], input[type="date"], textarea').forEach((el) => {
           el.value = '';
         });
+        applyKannadaFont("'Noto Sans Kannada', sans-serif");
         syncAllByKey('societyName', DEFAULT_SOCIETY_NAME);
         syncAllByKey('village', 'ಕಾಕನೂರ');
         syncAllByKey('taluk', 'ಬಾದಾಮಿ');
@@ -1214,6 +1258,11 @@
         initTables();
         showToast('🗑️ ಫಾರ್ಮ್ ಸಂಪೂರ್ಣವಾಗಿ ತೆರವುಗೊಳಿಸಲಾಗಿದೆ.');
       }
+
+      document.getElementById('kannadaFontSelect').addEventListener('change', (e) => {
+        applyKannadaFont(e.target.value);
+        showToast('🔤 ಕನ್ನಡ ಫಾಂಟ್ ಬದಲಾಯಿಸಲಾಗಿದೆ.');
+      });
 
       document.getElementById('photoFileInput').addEventListener('change', (e) => {
         const file = e.target.files?.[0];
@@ -1233,6 +1282,7 @@
         const ecBody = document.getElementById('ecTableBody');
         const nextIdx = ecBody.children.length + 1;
         ecBody.appendChild(createECRow(nextIdx));
+        syncSignaturesFromEC();
         showToast(`+ ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯ #${nextIdx} ಸೇರಿಸಲಾಗಿದೆ.`);
       });
 
