@@ -404,7 +404,7 @@
           ಭಾರತ ಜೋಡೋ ಯುವ ಸಂಘಗಳ ಬೈಲಾ - ಸಂಪಾದಿಸಬಹುದಾದ ಅರ್ಜಿ (Editable Form)
         </h1>
         <p class="text-xs text-slate-300">
-          ಫಾಂಟ್: Baloo Tamma 2 | ಸದಸ್ಯರ ಹೆಸರು Auto-Sync | ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಪುಟ Landscape
+          ಫಾಂಟ್: Baloo Tamma 2 | ಸದಸ್ಯರ ಹೆಸರು Auto-Sync ಸಕ್ರಿಯ | ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಪುಟ Landscape
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
@@ -539,7 +539,7 @@
             <thead>
               <tr>
                 <th style="width: 10%;">ಕ್ರ.ಸಂ</th>
-                <th style="width: 36%;">ಸದಸ್ಯರ ಹೆಸರು ಮತ್ತು ವಿಳಾಸ</th>
+                <th style="width: 36%;">ಸದಸ್ಯರ ಹೆಸರು</th>
                 <th style="width: 30%;">ಪದನಾಮ</th>
                 <th style="width: 24%;">ಸಹಿ</th>
               </tr>
@@ -608,7 +608,7 @@
             <thead>
               <tr>
                 <th style="width: 10%;">ಕ್ರ.ಸಂ</th>
-                <th style="width: 36%;">ಸದಸ್ಯರ ಹೆಸರು ಮತ್ತು ವಿಳಾಸ</th>
+                <th style="width: 36%;">ಸದಸ್ಯರ ಹೆಸರು</th>
                 <th style="width: 30%;">ಪದನಾಮ</th>
                 <th style="width: 24%;">ಸಹಿ</th>
               </tr>
@@ -713,7 +713,7 @@
             <thead>
               <tr>
                 <th style="width: 10%;">ಕ್ರ.ಸಂ</th>
-                <th style="width: 36%;">ಸದಸ್ಯರ ಹೆಸರು ಮತ್ತು ವಿಳಾಸ</th>
+                <th style="width: 36%;">ಸದಸ್ಯರ ಹೆಸರು</th>
                 <th style="width: 30%;">ಪದನಾಮ</th>
                 <th style="width: 24%;">ಸಹಿ</th>
               </tr>
@@ -822,7 +822,7 @@
             <thead>
               <tr>
                 <th style="width: 10%;">ಕ್ರ.ಸಂ</th>
-                <th style="width: 36%;">ಸದಸ್ಯರ ಹೆಸರು ಮತ್ತು ವಿಳಾಸ</th>
+                <th style="width: 36%;">ಸದಸ್ಯರ ಹೆಸರು</th>
                 <th style="width: 30%;">ಪದನಾಮ</th>
                 <th style="width: 24%;">ಸಹಿ</th>
               </tr>
@@ -845,7 +845,7 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3 no-print">
-        <span class="text-xs text-gray-600">ಇಲ್ಲಿ ನಮೂದಿಸಿದ ಸದಸ್ಯರ ಹೆಸರು ಮತ್ತು ವಿಳಾಸ ಎಲ್ಲಾ ಸಹಿ ಕೋಷ್ಟಕಗಳಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತವೆ.</span>
+        <span class="text-xs text-gray-600">ಇಲ್ಲಿ ನಮೂದಿಸಿದ ಸದಸ್ಯರ ಹೆಸರು ಮತ್ತು ಪದನಾಮ ಎಲ್ಲಾ ಸಹಿ ಕೋಷ್ಟಕಗಳಲ್ಲಿ ತಕ್ಷಣವೇ auto sync ಆಗುತ್ತದೆ.</span>
         <button id="addEcRowBtn" type="button" class="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer">
           + ಸದಸ್ಯರ ಸಾಲನ್ನು ಸೇರಿಸಿ
         </button>
@@ -939,7 +939,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'bjys_bylaw_draft_v5';
+      const STORAGE_KEY = 'bjys_bylaw_draft_v6';
       const DEFAULT_SOCIETY_NAME = 'KAKANUR-GP, BADAMI, BAGALKOTE - BHARATH JODO YUVA SANGHA';
       const DEFAULT_EC_COUNT = 15;
       const DEFAULT_MEMBER_COUNT = 25;
@@ -988,59 +988,67 @@
         });
       }
 
-      function buildSignatureRows(tbody, count = DEFAULT_EC_COUNT) {
-        tbody.innerHTML = '';
-        for (let i = 1; i <= count; i++) {
+      function extractMemberName(rawText) {
+        if (!rawText) return '';
+        const firstLine = rawText.split(/\r?\n/)[0].trim();
+        const commaPart = firstLine.split(',')[0].trim();
+        return commaPart || firstLine;
+      }
+
+      function ensureSignatureTableRowCount(tbody, targetCount) {
+        while (tbody.children.length < targetCount) {
+          const idx = tbody.children.length + 1;
           const tr = document.createElement('tr');
-          const defaultRole = designees[Math.min(i - 1, designees.length - 1)];
+          const defaultRole = designees[Math.min(idx - 1, designees.length - 1)];
           tr.innerHTML = `
-            <td class="text-center font-medium">${i}</td>
-            <td><input type="text" class="table-input sig-name" data-row="${i}" placeholder="ಸದಸ್ಯರ ಹೆಸರು ಮತ್ತು ವಿಳಾಸ" /></td>
-            <td><input type="text" class="table-input sig-role" data-row="${i}" value="${defaultRole}" /></td>
+            <td class="text-center font-medium">${idx}</td>
+            <td><input type="text" class="table-input sig-name" data-row="${idx}" placeholder="ಸದಸ್ಯರ ಹೆಸರು" /></td>
+            <td><input type="text" class="table-input sig-role" data-row="${idx}" value="${defaultRole}" /></td>
             <td></td>
           `;
           tbody.appendChild(tr);
         }
       }
 
-      function syncSignaturesFromEC() {
-        const ecRows = document.querySelectorAll('#ecTableBody tr');
-        const sigTables = document.querySelectorAll('.sig-table');
-        const totalRows = Math.max(ecRows.length, DEFAULT_EC_COUNT);
+      function syncAllMemberNames() {
+        const ecRows = Array.from(document.querySelectorAll('#ecTableBody tr'));
+        const memRows = Array.from(document.querySelectorAll('#memberTableBody tr'));
+        const totalNeeded = Math.max(ecRows.length, DEFAULT_EC_COUNT);
 
-        sigTables.forEach((table) => {
-          const tbody = table.querySelector('tbody');
-          if (tbody && tbody.children.length < totalRows) {
-            for (let i = tbody.children.length + 1; i <= totalRows; i++) {
-              const tr = document.createElement('tr');
-              tr.innerHTML = `
-                <td class="text-center font-medium">${i}</td>
-                <td><input type="text" class="table-input sig-name" data-row="${i}" placeholder="ಸದಸ್ಯರ ಹೆಸರು ಮತ್ತು ವಿಳಾಸ" /></td>
-                <td><input type="text" class="table-input sig-role" data-row="${i}" value="ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರು" /></td>
-                <td></td>
-              `;
-              tbody.appendChild(tr);
-            }
-          }
+        document.querySelectorAll('.sig-table tbody').forEach((tbody) => {
+          ensureSignatureTableRowCount(tbody, totalNeeded);
         });
 
-        ecRows.forEach((row, idx) => {
-          const nameAddrVal = row.querySelector('.ec-name-addr')?.value || '';
-          const roleVal = row.querySelector('.ec-role')?.value || '';
-          sigTables.forEach((table) => {
-            const targetRow = table.querySelector(`tbody tr:nth-child(${idx + 1})`);
-            if (targetRow) {
-              const nameInput = targetRow.querySelector('.sig-name');
-              const roleInput = targetRow.querySelector('.sig-role');
-              if (nameInput && document.activeElement !== nameInput) {
-                nameInput.value = nameAddrVal;
-              }
-              if (roleInput && roleVal && document.activeElement !== roleInput) {
-                roleInput.value = roleVal;
-              }
+        for (let i = 0; i < totalNeeded; i++) {
+          const ecRow = ecRows[i];
+          const memRow = memRows[i];
+
+          const ecRaw = ecRow ? (ecRow.querySelector('.ec-name-addr')?.value || '') : '';
+          const ecNameOnly = extractMemberName(ecRaw);
+          const ecRoleVal = ecRow ? (ecRow.querySelector('.ec-role')?.value || '') : '';
+          const memNameInput = memRow ? memRow.querySelector('.mem-name') : null;
+          const memNameVal = memNameInput ? (memNameInput.value || '').trim() : '';
+
+          const resolvedName = ecNameOnly || memNameVal;
+
+          if (memNameInput && ecNameOnly && document.activeElement !== memNameInput && memNameInput.value !== ecNameOnly) {
+            memNameInput.value = ecNameOnly;
+          }
+
+          document.querySelectorAll('.sig-table').forEach((table) => {
+            const targetRow = table.querySelector(`tbody tr:nth-child(${i + 1})`);
+            if (!targetRow) return;
+            const sigNameInput = targetRow.querySelector('.sig-name');
+            const sigRoleInput = targetRow.querySelector('.sig-role');
+
+            if (sigNameInput && document.activeElement !== sigNameInput) {
+              sigNameInput.value = resolvedName;
+            }
+            if (sigRoleInput && ecRoleVal && document.activeElement !== sigRoleInput) {
+              sigRoleInput.value = ecRoleVal;
             }
           });
-        });
+        }
       }
 
       function createECRow(index, data = {}) {
@@ -1090,8 +1098,8 @@
           document.getElementById('photoFileInput').click();
         });
 
-        tr.querySelector('.ec-name-addr').addEventListener('input', syncSignaturesFromEC);
-        tr.querySelector('.ec-role').addEventListener('input', syncSignaturesFromEC);
+        tr.querySelector('.ec-name-addr').addEventListener('input', syncAllMemberNames);
+        tr.querySelector('.ec-role').addEventListener('input', syncAllMemberNames);
 
         return tr;
       }
@@ -1107,12 +1115,27 @@
           <td><input type="text" class="table-input mem-aadhaar" value="${data.aadhaar || ''}" placeholder="ಆಧಾರ್ / ಗುರುತು ಸಂಖ್ಯೆ" /></td>
           <td></td>
         `;
+
+        const memNameInput = tr.querySelector('.mem-name');
+        memNameInput.addEventListener('input', () => {
+          const ecRows = document.querySelectorAll('#ecTableBody tr');
+          const matchingEcRow = ecRows[index - 1];
+          if (matchingEcRow) {
+            const ecArea = matchingEcRow.querySelector('.ec-name-addr');
+            if (ecArea && document.activeElement !== ecArea && !ecArea.value.trim()) {
+              ecArea.value = memNameInput.value;
+            }
+          }
+          syncAllMemberNames();
+        });
+
         return tr;
       }
 
       function initTables() {
         document.querySelectorAll('.sig-table tbody').forEach((tbody) => {
-          buildSignatureRows(tbody, DEFAULT_EC_COUNT);
+          tbody.innerHTML = '';
+          ensureSignatureTableRowCount(tbody, DEFAULT_EC_COUNT);
         });
 
         const ecBody = document.getElementById('ecTableBody');
@@ -1126,6 +1149,8 @@
         for (let i = 1; i <= DEFAULT_MEMBER_COUNT; i++) {
           memBody.appendChild(createMemberRow(i));
         }
+
+        syncAllMemberNames();
       }
 
       function bindSyncInputs() {
@@ -1203,7 +1228,7 @@
           });
         }
 
-        syncSignaturesFromEC();
+        syncAllMemberNames();
       }
 
       function saveDraft() {
@@ -1221,6 +1246,7 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) {
             syncAllByKey('societyName', DEFAULT_SOCIETY_NAME);
+            syncAllMemberNames();
             return;
           }
           const parsed = JSON.parse(raw);
@@ -1263,7 +1289,7 @@
         const ecBody = document.getElementById('ecTableBody');
         const nextIdx = ecBody.children.length + 1;
         ecBody.appendChild(createECRow(nextIdx));
-        syncSignaturesFromEC();
+        syncAllMemberNames();
         showToast(`+ ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯ #${nextIdx} ಸೇರಿಸಲಾಗಿದೆ.`);
       });
 
@@ -1298,6 +1324,7 @@
       });
 
       document.getElementById('printBtn').addEventListener('click', () => {
+        syncAllMemberNames();
         window.print();
       });
 
