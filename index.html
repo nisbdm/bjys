@@ -1010,38 +1010,7 @@
         });
       }
 
-      function createECRow(index, data = {}) {
-        const tr = document.createElement('tr');
-        const defaultRole = data.role || designees[Math.min(index - 1, designees.length - 1)];
-        const imgHtml = data.photo
-          ? `<img src="${data.photo}" alt="ಭಾವಚಿತ್ರ ${index}" />`
-          : `<span class="photo-placeholder">ಫೋಟೋ<br/>ಹಾಕಿ</span>`;
-
-        tr.innerHTML = `
-          <td class="text-center font-semibold ec-sl">${index}</td>
-          <td class="text-center">
-            <div class="photo-box" title="ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ" data-photo-data="${data.photo || ''}">
-              ${imgHtml}
-            </div>
-          </td>
-          <td><input type="text" class="table-input ec-name" value="${data.name || ''}" placeholder="ಹೆಸರು" /></td>
-          <td><input type="text" class="table-input ec-role" value="${defaultRole}" placeholder="ಪದನಾಮ" /></td>
-          <td><input type="text" class="table-input ec-age text-center" value="${data.age || ''}" placeholder="ವಯಸ್ಸು" /></td>
-          <td><input type="text" class="table-input ec-occ" value="${data.occ || ''}" placeholder="ಉದ್ಯೋಗ" /></td>
-          <td><textarea class="table-textarea ec-addr" placeholder="ವಿಳಾಸ, ಮೊಬೈಲ್ ನಂ.">${data.addr || ''}</textarea></td>
-        `;
-
-        const box = tr.querySelector('.photo-box');
-        box.addEventListener('click', () => {
-          activePhotoBox = box;
-          document.getElementById('photoFileInput').value = '';
-          document.getElementById('photoFileInput').click();
-        });
-
-        tr.querySelector('.ec-name').addEventListener('input', syncSignaturesFromEC);
-        tr.querySelector('.ec-role').addEventListener('input', syncSignaturesFromEC);
-
-        return tr;
+      
       }
 
       function createMemberRow(index, data = {}) {
