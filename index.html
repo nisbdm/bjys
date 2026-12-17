@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ಭಾರತ ಜೋಡೋ ಯುವ ಸಂಘಗಳ ಬೈಲಾ - ಸಂಪಾದಿಸಬಹುದಾದ ಅರ್ಜಿ (BJYS Bye-law)</title>
-  <!-- Tailwind CSS for responsive layout and UI controls -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Noto Sans Kannada for crisp official Kannada typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -24,6 +22,8 @@
       margin: 0;
       padding: 0;
       line-height: 1.75;
+      word-break: break-word;
+      overflow-wrap: break-word;
     }
 
     /* Official A4 Paper Container on Screen */
@@ -34,6 +34,11 @@
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
       border-radius: 6px;
       padding: 18mm 16mm;
+    }
+
+    .document-container.landscape-preview {
+      max-width: 297mm;
+      padding: 14mm 14mm;
     }
 
     .doc-section {
@@ -54,6 +59,7 @@
       border-radius: 2px 2px 0 0;
       transition: background-color 0.2s, border-color 0.2s;
       min-width: 110px;
+      max-width: 100%;
       display: inline-block;
     }
 
@@ -61,6 +67,12 @@
       outline: none;
       background: #eff6ff;
       border-bottom: 1.5px solid #1d4ed8;
+    }
+
+    .inline-input.sangha-input {
+      min-width: 210px;
+      color: #1e3a8a;
+      font-weight: 700;
     }
 
     .inline-input.wide {
@@ -84,6 +96,7 @@
       margin-top: 12px;
       margin-bottom: 16px;
       font-size: 0.9rem;
+      table-layout: fixed;
     }
 
     .official-table th,
@@ -91,6 +104,8 @@
       border: 1px solid #1f2937;
       padding: 6px 8px;
       vertical-align: middle;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
     }
 
     .official-table th {
@@ -135,6 +150,8 @@
       min-height: 44px;
       padding: 2px 4px;
       line-height: 1.4;
+      word-break: break-word;
+      overflow-wrap: break-word;
     }
 
     .table-textarea:focus {
@@ -142,10 +159,27 @@
       background: #eff6ff;
     }
 
+    /* Last Landscape Page Table Styling */
+    .landscape-table {
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    .landscape-table th,
+    .landscape-table td {
+      padding: 5px 6px;
+    }
+
+    .landscape-table .table-textarea {
+      font-size: 0.8rem;
+      min-height: 38px;
+      line-height: 1.35;
+    }
+
     /* Photo upload preview cell */
     .photo-box {
-      width: 68px;
-      height: 82px;
+      width: 60px;
+      height: 74px;
       margin: 0 auto;
       border: 1px dashed #6b7280;
       display: flex;
@@ -165,7 +199,7 @@
     }
 
     .photo-placeholder {
-      font-size: 10px;
+      font-size: 9.5px;
       text-align: center;
       color: #4b5563;
       padding: 2px;
@@ -208,7 +242,7 @@
       text-align: justify;
     }
 
-    /* Custom Toast Notification (Never use alert/confirm) */
+    /* Custom Toast Notification */
     #toast {
       position: fixed;
       bottom: 24px;
@@ -254,18 +288,21 @@
       padding-top: 1.5rem;
     }
 
-    /* Responsive adjustments for smaller screens */
     @media (max-width: 768px) {
       .document-container {
         margin: 0.75rem;
         padding: 16px;
         border-radius: 8px;
       }
-      .inline-input.wide {
+      .inline-input.wide,
+      .inline-input.sangha-input {
         min-width: 140px;
       }
       .table-scroll {
         overflow-x: auto;
+      }
+      .official-table {
+        table-layout: auto;
       }
     }
 
@@ -276,17 +313,25 @@
         margin: 14mm 12mm;
       }
 
+      @page landscapePage {
+        size: A4 landscape;
+        margin: 10mm 10mm;
+      }
+
       body {
         background: #ffffff !important;
-        font-size: 11pt;
-        line-height: 1.55;
+        font-size: 10.5pt;
+        line-height: 1.5;
+        word-break: break-word;
+        overflow-wrap: break-word;
       }
 
       .no-print {
         display: none !important;
       }
 
-      .document-container {
+      .document-container,
+      .document-container.landscape-preview {
         max-width: none !important;
         width: 100% !important;
         margin: 0 !important;
@@ -304,7 +349,40 @@
       }
 
       .landscape-section {
-        page: landscape;
+        page: landscapePage;
+        page-break-before: always;
+        break-before: page;
+        font-size: 8.8pt;
+        line-height: 1.4;
+      }
+
+      .landscape-section h2 {
+        font-size: 13pt !important;
+      }
+
+      .landscape-table {
+        font-size: 8.2pt !important;
+        line-height: 1.35 !important;
+      }
+
+      .landscape-table th,
+      .landscape-table td {
+        padding: 4px 5px !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        word-break: break-word !important;
+        overflow-wrap: break-word !important;
+      }
+
+      .landscape-table .table-input,
+      .landscape-table .table-select,
+      .landscape-table .table-textarea {
+        font-size: 8.2pt !important;
+        line-height: 1.35 !important;
+        white-space: pre-wrap !important;
+        overflow: visible !important;
+        height: auto !important;
       }
 
       .inline-input {
@@ -321,10 +399,11 @@
         -webkit-appearance: none;
         background: transparent !important;
         outline: none !important;
+        border: none !important;
       }
 
       .official-table {
-        font-size: 9.5pt;
+        font-size: 9.2pt;
         page-break-inside: auto;
       }
 
@@ -341,9 +420,13 @@
 
       .photo-box {
         border: 1px solid #000000 !important;
+        width: 52px;
+        height: 62px;
       }
+
       .photo-placeholder {
-        color: #9ca3af;
+        color: #6b7280;
+        font-size: 7.5pt;
       }
 
       .avoid-break {
@@ -360,10 +443,10 @@
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
       <div>
         <h1 class="text-base sm:text-lg font-bold tracking-wide text-amber-300">
-          ಭಾರತ ಜೋಡೋ ಯುವ ಸಂಘಗಳ ಬೈಲಾ - ಸಂಪಾದಿಸಬಹುದಾದ ಅರ್ಜಿ (Editable Form)
+          ಭಾರತ ಜೋಡೋ ಯುವ ಸಂಘಗಳ ಬೈಲಾ - ಸಂಪಾದಿಸಬಹುದಾದ ಅರ್ಜಿ (BJYS Bye-law)
         </h1>
         <p class="text-xs text-slate-300">
-          ಕರ್ನಾಟಕ ಸಂಘಗಳ ನೋಂದಣಿ ಕಾಯಿದೆ 1960ರನ್ವಯ | ಮುದ್ರಣಕ್ಕೆ ಸಿದ್ಧವಾದ A4 ನಮೂನೆ
+          ಕರ್ನಾಟಕ ಸಂಘಗಳ ನೋಂದಣಿ ಕಾಯಿದೆ 1960ರನ್ವಯ | ಮುದ್ರಣಕ್ಕೆ ಸಿದ್ಧವಾದ A4 ನಮೂನೆ (ಕೊನೆಯ ಪುಟ Landscape)
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
@@ -382,13 +465,17 @@
       </div>
     </div>
 
-    <!-- Optional Quick-Fill Panel for Auto-Syncing Common Fields -->
+    <!-- Quick-Fill Panel for Auto-Syncing Common Fields -->
     <div id="quickFillPanel" class="bg-slate-800 border-t border-slate-700 px-4 py-4">
       <div class="max-w-6xl mx-auto">
         <p class="text-xs text-amber-200 mb-3">
-          💡 ಇಲ್ಲಿ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿದರೆ ಸಂಪೂರ್ಣ ದಾಖಲೆಯ ಎಲ್ಲಾ ವಿಭಾಗಗಳಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತದೆ.
+          💡 ಇಲ್ಲಿ BJYS ಸಂಘದ ಹೆಸರು ಮತ್ತು ಇತರ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿದರೆ ಸಂಪೂರ್ಣ ದಾಖಲೆಯ ಎಲ್ಲಾ ವಿಭಾಗಗಳಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತದೆ.
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div class="sm:col-span-2">
+            <label class="block text-amber-300 font-semibold mb-1">BJYS ಸಂಘದ ಹೆಸರು (Sangha Name)</label>
+            <input type="text" data-sync="bjysName" value="ಭಾರತ್ ಜೋಡೊ ಯುವ ಸಂಘ" placeholder="ಸಂಘದ ಹೆಸರನ್ನು ಇಲ್ಲಿ ನಮೂದಿಸಿ" class="w-full px-3 py-1.5 rounded bg-slate-900 border border-amber-500/60 text-white font-semibold focus:outline-none focus:border-amber-400" />
+          </div>
           <div>
             <label class="block text-slate-300 mb-1">ಗ್ರಾಮ ಪಂಚಾಯಿತಿ / ನಗರ ವಾರ್ಡ್ ಹೆಸರು</label>
             <input type="text" data-sync="village" placeholder="ಉದಾ: ರಾಮಪುರ / ವಾರ್ಡ್ ನಂ. 12" class="w-full px-3 py-1.5 rounded bg-slate-900 border border-slate-600 text-white focus:outline-none focus:border-blue-400" />
@@ -412,10 +499,6 @@
             <label class="block text-slate-300 mb-1">ಜಿಲ್ಲೆ</label>
             <input type="text" data-sync="district" value="ಬಾಗಲಕೋಟೆ" class="w-full px-3 py-1.5 rounded bg-slate-900 border border-slate-600 text-white focus:outline-none focus:border-blue-400" />
           </div>
-          <div class="sm:col-span-2">
-            <label class="block text-slate-300 mb-1">ಸಂಘದ ಪೂರ್ಣ ವಿಳಾಸ</label>
-            <input type="text" data-sync="address" placeholder="ಕಟ್ಟಡ ಸಂಖ್ಯೆ, ಬೀದಿ, ಅಂಚೆ, ಪಿನ್ ಕೋಡ್" class="w-full px-3 py-1.5 rounded bg-slate-900 border border-slate-600 text-white focus:outline-none focus:border-blue-400" />
-          </div>
           <div>
             <label class="block text-slate-300 mb-1">ಸಭೆಯ ದಿನಾಂಕ</label>
             <input type="date" data-sync="meetingDate" class="w-full px-3 py-1.5 rounded bg-slate-900 border border-slate-600 text-white focus:outline-none focus:border-blue-400" />
@@ -424,13 +507,17 @@
             <label class="block text-slate-300 mb-1">ಉಲ್ಲೇಖ ಸಂಖ್ಯೆ (Reference No.)</label>
             <input type="text" data-sync="reference" placeholder="ಉಲ್ಲೇಖ ವಿವರ ನಮೂದಿಸಿ" class="w-full px-3 py-1.5 rounded bg-slate-900 border border-slate-600 text-white focus:outline-none focus:border-blue-400" />
           </div>
+          <div class="sm:col-span-2 lg:col-span-4">
+            <label class="block text-slate-300 mb-1">ಸಂಘದ ಪೂರ್ಣ ವಿಳಾಸ</label>
+            <input type="text" data-sync="address" placeholder="ಕಟ್ಟಡ ಸಂಖ್ಯೆ, ಬೀದಿ, ಅಂಚೆ, ಪಿನ್ ಕೋಡ್" class="w-full px-3 py-1.5 rounded bg-slate-900 border border-slate-600 text-white focus:outline-none focus:border-blue-400" />
+          </div>
         </div>
       </div>
     </div>
   </header>
 
   <!-- Main Printable Document Container -->
-  <main class="document-container">
+  <main class="document-container" id="docContainer">
 
     <!-- ============================================================ -->
     <!-- SECTION 1: ಅರ್ಜಿ ನಮೂನೆ (Application Form)                     -->
@@ -452,7 +539,7 @@
 
       <div class="mb-3 pl-4">
         <p class="font-bold">
-          ವಿಷಯ: <span class="font-semibold">ಕರ್ನಾಟಕ ಸಂಘಗಳ ನೋಂದಣಿ ಕಾಯಿದೆ 1960ರನ್ವಯ ಸಂಘವನ್ನು ನೋಂದಣಿ ಮಾಡುವ ಬಗ್ಗೆ.</span>
+          ವಿಷಯ: <span class="font-semibold">ಕರ್ನಾಟಕ ಸಂಘಗಳ ನೋಂದಣಿ ಕಾಯಿದೆ 1960ರನ್ವಯ <input type="text" class="inline-input sangha-input" data-sync="bjysName" value="ಭಾರತ್ ಜೋಡೊ ಯುವ ಸಂಘ" /> ಸಂಘವನ್ನು ನೋಂದಣಿ ಮಾಡುವ ಬಗ್ಗೆ.</span>
         </p>
       </div>
 
@@ -476,7 +563,7 @@
         (ಟಿ.ಪಿ / ಟಿ.ಎಂ.ಸಿ / ಸಿ.ಎಂ.ಸಿ. / ಮಹಾನಗರ ಪಾಲಿಕೆ / ಜಿ.ಬಿ.ಎ.)
         <input type="text" class="inline-input" data-sync="taluk" placeholder="ತಾಲ್ಲೂಕು" /> ತಾಲ್ಲೂಕು
         <input type="text" class="inline-input small" data-sync="district" value="ಬಾಗಲಕೋಟೆ" /> ಜಿಲ್ಲೆ,
-        <strong>ಭಾರತ್ ಜೋಡೊ ಯುವ ಸಂಘವನ್ನು</strong> ನೋಂದಾಯಿಸಲು ಸಂಘದ ನಿವೇದನಾ ಪತ್ರಿಕೆ ಮತ್ತು ನಿಬಂಧನೆಗಳನ್ನು ಸಲ್ಲಿಸಿ ಹಾಗೂ ಅದಕ್ಕೆ ತಗಲುವ ನೋಂದಣಿ ಶುಲ್ಕವನ್ನು ತಮ್ಮ ಕಛೇರಿಯಲ್ಲಿ ಜಮಾ ಮಾಡಿ ಸಂಘವನ್ನು ನೋಂದಣಿ ಮಾಡಿ ಕೊಡಲು ತಮ್ಮಲ್ಲಿ ವಿನಂತಿಸಿಕೊಳ್ಳುತ್ತೇವೆ.
+        <input type="text" class="inline-input sangha-input" data-sync="bjysName" value="ಭಾರತ್ ಜೋಡೊ ಯುವ ಸಂಘ" />ವನ್ನು ನೋಂದಾಯಿಸಲು ಸಂಘದ ನಿವೇದನಾ ಪತ್ರಿಕೆ ಮತ್ತು ನಿಬಂಧನೆಗಳನ್ನು ಸಲ್ಲಿಸಿ ಹಾಗೂ ಅದಕ್ಕೆ ತಗಲುವ ನೋಂದಣಿ ಶುಲ್ಕವನ್ನು ತಮ್ಮ ಕಛೇರಿಯಲ್ಲಿ ಜಮಾ ಮಾಡಿ ಸಂಘವನ್ನು ನೋಂದಣಿ ಮಾಡಿ ಕೊಡಲು ತಮ್ಮಲ್ಲಿ ವಿನಂತಿಸಿಕೊಳ್ಳುತ್ತೇವೆ.
       </p>
 
       <div class="text-right font-semibold mb-4">
@@ -484,7 +571,10 @@
       </div>
 
       <div class="avoid-break">
-        <p class="font-bold text-sm mb-2">ಇಲ್ಲಿ ಎಲ್ಲ ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರುಗಳು ಸಹಿಯನ್ನು ಮಾಡತಕ್ಕದ್ದು:</p>
+        <div class="flex items-center justify-between mb-2">
+          <p class="font-bold text-sm">ಇಲ್ಲಿ ಎಲ್ಲ ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರುಗಳು ಸಹಿಯನ್ನು ಮಾಡತಕ್ಕದ್ದು:</p>
+          <button type="button" data-add-member="1" class="no-print px-2.5 py-1 text-xs bg-blue-100 hover:bg-blue-200 text-blue-800 font-semibold rounded cursor-pointer">+ ಸದಸ್ಯ ಸಾಲನ್ನು ಸೇರಿಸಿ</button>
+        </div>
         <div class="table-scroll">
           <table class="official-table sig-table" data-sig-table="1">
             <thead>
@@ -524,7 +614,7 @@
           (ಟಿ.ಪಿ / ಟಿ.ಎಂ.ಸಿ / ಸಿ.ಎಂ.ಸಿ. / ಮಹಾನಗರ ಪಾಲಿಕೆ / ಜಿ.ಬಿ.ಎ.)
           <input type="text" class="inline-input" data-sync="taluk" placeholder="ತಾಲ್ಲೂಕು" /> ತಾಲ್ಲೂಕು
           <input type="text" class="inline-input small" data-sync="district" value="ಬಾಗಲಕೋಟೆ" /> ಜಿಲ್ಲೆ,
-          ಭಾರತ್ ಜೋಡೊ ಯುವ ಸಂಘವನ್ನು ನೋಂದಾಯಿಸುವ ಬಗ್ಗೆ.
+          <input type="text" class="inline-input sangha-input" data-sync="bjysName" value="ಭಾರತ್ ಜೋಡೊ ಯುವ ಸಂಘ" />ವನ್ನು ನೋಂದಾಯಿಸುವ ಬಗ್ಗೆ.
         </p>
       </div>
 
@@ -544,7 +634,7 @@
         (ಟಿ.ಪಿ / ಟಿ.ಎಂ.ಸಿ / ಸಿ.ಎಂ.ಸಿ. / ಮಹಾನಗರ ಪಾಲಿಕೆ / ಜಿ.ಬಿ.ಎ.)
         <input type="text" class="inline-input" data-sync="taluk" placeholder="ತಾಲ್ಲೂಕು" /> ತಾಲ್ಲೂಕು
         <input type="text" class="inline-input small" data-sync="district" value="ಬಾಗಲಕೋಟೆ" /> ಜಿಲ್ಲೆ,
-        <strong>ಭಾರತ್ ಜೋಡೊ ಯುವ ಸಂಘ</strong> ಎಂಬ ಸಂಘವನ್ನು ಕರ್ನಾಟಕ ಸಂಘಗಳ ವಿಧಿಗಳನ್ವಯ ಜ್ಞಾಪನಾ ಪತ್ರ ಮತ್ತು ನಿಯಮ-ನಿಬಂಧನೆಗಳನ್ನು ತಯಾರಿಸಿ ಒಪ್ಪಿಸಲಾಯಿತು ಮತ್ತು ಸಂಘಗಳ ನೋಂದಣಾಧಿಕಾರಿಗಳೊಂದಿಗೆ ಪತ್ರ ವ್ಯವಹಾರ ಮಾಡಲು ಸಂಘದ ಅಧ್ಯಕ್ಷರಿಗೆ / ಕಾರ್ಯದರ್ಶಿಗೆ ಅಧಿಕಾರವನ್ನು ನೀಡಲಾಯಿತು. ಈ ಸಂಘವನ್ನು ಕರ್ನಾಟಕ ಸಂಘಗಳ ನೋಂದಣಿ ಅಧಿನಿಯಮ 1960 ರನ್ವಯ ಸಕ್ಷಮ ಪ್ರಾಧಿಕಾರದಲ್ಲಿ ನೋಂದಾಯಿಸಬೇಕೆಂಬ ನಿರ್ಣಯವನ್ನು ಕೈಗೊಳ್ಳಲಾಯಿತು. ತತ್ಸಂಬಂಧವಾಗಿ ಸಂಘದ ಧ್ಯೇಯೋದ್ದೇಶಗಳನ್ನು ಮತ್ತು ನಿಬಂಧನೆಗಳನ್ನು ತಯಾರಿಸಿ ಒಪ್ಪಿಸಲಾಯಿತು.
+        <input type="text" class="inline-input sangha-input" data-sync="bjysName" value="ಭಾರತ್ ಜೋಡೊ ಯುವ ಸಂಘ" /> ಎಂಬ ಸಂಘವನ್ನು ಕರ್ನಾಟಕ ಸಂಘಗಳ ವಿಧಿಗಳನ್ವಯ ಜ್ಞಾಪನಾ ಪತ್ರ ಮತ್ತು ನಿಯಮ-ನಿಬಂಧನೆಗಳನ್ನು ತಯಾರಿಸಿ ಒಪ್ಪಿಸಲಾಯಿತು ಮತ್ತು ಸಂಘಗಳ ನೋಂದಣಾಧಿಕಾರಿಗಳೊಂದಿಗೆ ಪತ್ರ ವ್ಯವಹಾರ ಮಾಡಲು ಸಂಘದ ಅಧ್ಯಕ್ಷರಿಗೆ / ಕಾರ್ಯದರ್ಶಿಗೆ ಅಧಿಕಾರವನ್ನು ನೀಡಲಾಯಿತು. ಈ ಸಂಘವನ್ನು ಕರ್ನಾಟಕ ಸಂಘಗಳ ನೋಂದಣಿ ಅಧಿನಿಯಮ 1960 ರನ್ವಯ ಸಕ್ಷಮ ಪ್ರಾಧಿಕಾರದಲ್ಲಿ ನೋಂದಾಯಿಸಬೇಕೆಂಬ ನಿರ್ಣಯವನ್ನು ಕೈಗೊಳ್ಳಲಾಯಿತು. ತತ್ಸಂಬಂಧವಾಗಿ ಸಂಘದ ಧ್ಯೇಯೋದ್ದೇಶಗಳನ್ನು ಮತ್ತು ನಿಬಂಧನೆಗಳನ್ನು ತಯಾರಿಸಿ ಒಪ್ಪಿಸಲಾಯಿತು.
       </p>
 
       <div class="avoid-break">
@@ -607,7 +697,7 @@
           (ಟಿ.ಪಿ / ಟಿ.ಎಂ.ಸಿ / ಸಿ.ಎಂ.ಸಿ. / ಮಹಾನಗರ ಪಾಲಿಕೆ / ಜಿ.ಬಿ.ಎ.)
           <input type="text" class="inline-input" data-sync="taluk" placeholder="ತಾಲ್ಲೂಕು" /> ತಾಲ್ಲೂಕು
           <input type="text" class="inline-input small" data-sync="district" value="ಬಾಗಲಕೋಟೆ" /> ಜಿಲ್ಲೆ,
-          <strong>ಭಾರತ್ ಜೋಡೊ ಯುವ ಸಂಘ.</strong>
+          <input type="text" class="inline-input sangha-input" data-sync="bjysName" value="ಭಾರತ್ ಜೋಡೊ ಯುವ ಸಂಘ" />.
         </p>
         <p class="mb-2">
           <strong>ಸಂಘದ ವಿಳಾಸ:</strong>
@@ -702,7 +792,7 @@
           (ಟಿ.ಪಿ / ಟಿ.ಎಂ.ಸಿ / ಸಿ.ಎಂ.ಸಿ. / ಮಹಾನಗರ ಪಾಲಿಕೆ / ಜಿ.ಬಿ.ಎ.)
           <input type="text" class="inline-input" data-sync="taluk" placeholder="ತಾಲ್ಲೂಕು" /> ತಾಲ್ಲೂಕು
           <input type="text" class="inline-input small" data-sync="district" value="ಬಾಗಲಕೋಟೆ" /> ಜಿಲ್ಲೆ,
-          <strong>ಭಾರತ್ ಜೋಡೊ ಯುವ ಸಂಘ.</strong>
+          <input type="text" class="inline-input sangha-input" data-sync="bjysName" value="ಭಾರತ್ ಜೋಡೊ ಯುವ ಸಂಘ" />.
         </p>
       </div>
 
@@ -764,200 +854,111 @@
       </div>
 
       <div class="rule-item">
-        <strong>8. ಸಂಘದ ಆಡಳಿತ ಮತ್ತು ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ (Sangha Administration and Executive Committee):</strong> ಪ್ರತಿ ಸಂಘದಲ್ಲಿ ಕೆಳಗಿನಂತೆ ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಯು ಇರತಕ್ಕದ್ದು:
+        <strong>8. ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ರಚನೆ ಮತ್ತು ಅವಧಿ:</strong>
         <ul class="rule-list">
-          <li><strong>ಸಮಿತಿಯ ರಚನೆ:</strong> ಅಧ್ಯಕ್ಷರು-1, ಉಪಾಧ್ಯಕ್ಷರು-1 (ಅಧ್ಯಕ್ಷರು ಅಥವಾ ಉಪಾಧ್ಯಕ್ಷರುಗಳಲ್ಲಿ ಒಬ್ಬರು ಮಹಿಳೆಯರು ಕಡ್ಡಾಯವಾಗಿ ಇರಬೇಕು), ಖಜಾಂಚಿ-1 ಮತ್ತು ಕಾರ್ಯಕಾರಿ ಸದಸ್ಯರು-12, ಅದರಲ್ಲಿ ಕಾರ್ಯದರ್ಶಿ-1 ಸಹ ಒಳಗೊಂಡಿರಬೇಕು. ಸಂಘದ ಮಾರ್ಗದರ್ಶಕರು ಪದನಿಮಿತ್ತ ಕಾರ್ಯದರ್ಶಿಯಾಗಿರುತ್ತಾರೆ. ಇವರು ಸರ್ಕಾರಿ ನೌಕರರಾಗಿರುತ್ತಾರೆ. ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಯಲ್ಲಿ ಒಟ್ಟು 15 ಜನ ಸದಸ್ಯರಿರತಕ್ಕದ್ದು.</li>
-          <li>ಜಿಲ್ಲಾ ಮಟ್ಟದ ಉಸ್ತುವಾರಿ ಸಮಿತಿಯು ಸಂಘದ ಅರ್ಹ ಸದಸ್ಯರ ಪೈಕಿ ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಯ ಅಧ್ಯಕ್ಷರನ್ನು ಹಾಗೂ ಸಮಿತಿಯ ಇತರೆ ಪದಾಧಿಕಾರಿಗಳು ಮತ್ತು ಎಲ್ಲಾ ಸದಸ್ಯರುಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡತಕ್ಕದ್ದು.</li>
-          <li><strong>ಮೀಸಲಾತಿ:</strong> ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಯಲ್ಲಿ ಕೆಳಕಂಡಂತೆ ಮೀಸಲಾತಿ ಒದಗಿಸುವುದು ಕಡ್ಡಾಯ:
-            <ul class="rule-list">
-              <li>ಸಾಮಾನ್ಯ ಸ್ಥಾನಕ್ಕೆ ಮೀಸಲಿರುವ 8 ಸ್ಥಾನಗಳು: ಈ ಪೈಕಿ 3 ಸ್ಥಾನ ಮಹಿಳೆಯರಿಗೆ ಮೀಸಲಿರಿಸತಕ್ಕದ್ದು.</li>
-              <li>ಹಿಂದುಳಿದ ವರ್ಗ ಮತ್ತು ಅಲ್ಪಸಂಖ್ಯಾತ ಸ್ಥಾನಕ್ಕೆ ಮೀಸಲಿರುವ 4 ಸ್ಥಾನಗಳು: ಈ ಪೈಕಿ ಹಿಂದುಳಿದ ವರ್ಗದಿಂದ 3 ಸ್ಥಾನ ಮತ್ತು ಅಲ್ಪಸಂಖ್ಯಾತ ವರ್ಗದಿಂದ 1 ಸ್ಥಾನ. ಒಟ್ಟು ಮೀಸಲಿರಿಸಿದ 4 ಸ್ಥಾನಗಳ ಪೈಕಿ ಒಂದು ಸ್ಥಾನ ಮಹಿಳೆಗೆ ಮೀಸಲಿರಿಸತಕ್ಕದ್ದು.</li>
-              <li>ಎಸ್.ಸಿ. / ಎಸ್.ಟಿ ಸ್ಥಾನಕ್ಕೆ ಮೀಸಲಿರುವ 3 ಸ್ಥಾನಗಳು: ಈ ಪೈಕಿ ಪರಿಶಿಷ್ಟ ಜಾತಿ ವರ್ಗದಿಂದ 2 ಸ್ಥಾನ ಮತ್ತು ಪರಿಶಿಷ್ಟ ಪಂಗಡ ವರ್ಗದಿಂದ 1 ಸ್ಥಾನ. ಒಟ್ಟು ಮೀಸಲಿರಿಸಿದ 3 ಸ್ಥಾನಗಳ ಪೈಕಿ ಒಂದು ಸ್ಥಾನ ಮಹಿಳೆಗೆ ಮೀಸಲಿರಿಸತಕ್ಕದ್ದು.</li>
-            </ul>
-          </li>
-          <li><strong>ಟಿಪ್ಪಣಿ:</strong> ಮೀಸಲಿರಿಸಿದ ಸ್ಥಾನಗಳಿಗೆ ಗ್ರಾಮ ಪಂಚಾಯಿತಿ / ನಗರ ವಾರ್ಡ್ (ಟಿ.ಪಿ / ಟಿ.ಎಂ.ಸಿ / ಸಿ.ಎಂ.ಸಿ. / ಮಹಾನಗರ ಪಾಲಿಕೆ / ಜಿ.ಬಿ.ಎ.) ಗಳಲ್ಲಿ ಮೀಸಲಾತಿಯನ್ವಯ ಜಿಲ್ಲಾಧಿಕಾರಿಗಳು ಅಭ್ಯರ್ಥಿಗಳನ್ನು ಸಂಘಕ್ಕೆ ಸೇರಿಸಿಕೊಳ್ಳಲು ಸರ್ವ ಪ್ರಯತ್ನಗಳನ್ನು ಮಾಡಿ ಕ್ರಮವಹಿಸಬೇಕು. ಆದರೆ ಅಭ್ಯರ್ಥಿಗಳು ಲಭ್ಯವಿರದಿದ್ದಲ್ಲಿ ಆಯಾ ಮೀಸಲಿರಿಸಿದ ಸ್ಥಾನಗಳನ್ನು ಲಭ್ಯವಿರುವ ಇತರೆ ಗ್ರಾಮ ಪಂಚಾಯಿತಿ / ನಗರ ವಾರ್ಡ್ (ಟಿ.ಪಿ / ಟಿ.ಎಂ.ಸಿ / ಸಿ.ಎಂ.ಸಿ. / ಮಹಾನಗರ ಪಾಲಿಕೆ / ಜಿ.ಬಿ.ಎ) ಗಳಲ್ಲಿ ಹೊಂದಾಣಿಕೆ ಮಾಡಿಕೊಂಡು ಜಿಲ್ಲೆ / ಜಿ.ಬಿ.ಎ ಯನ್ನು ಒಂದು ಘಟಕವನ್ನಾಗಿ ಪರಿಗಣಿಸಿ ಅಲ್ಲಿನ ಒಟ್ಟು ಮೀಸಲಾತಿಯ ಸಂಖ್ಯೆಗೆ ಸರಿದೂಗಿಸಲು ಕ್ರಮವಹಿಸುವುದು.</li>
-          <li><strong>ಅವಧಿ ಮತ್ತು ಪಾರದರ್ಶಕತೆ:</strong> ಸಮಿತಿಯ ಅವಧಿ 2 ವರ್ಷಗಳಾಗಿದ್ದು, ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಯ ಸದಸ್ಯರು ಮುಂದಿನ ಅವಧಿಗೆ ಪುನರಾವರ್ತನೆಯಾಗಲು ಅವಕಾಶವಿರುವುದಿಲ್ಲ. ಅಂತವರು ಸಂಘದ ಸದಸ್ಯರಾಗಿ ಮುಂದುವರೆಯುತ್ತಾರೆ.</li>
-          <li>ಭಾರತ್ ಜೋಡೊ ಯುವಸಂಘದ ಪದಾಧಿಕಾರಿಗಳಲ್ಲಿ ಮತ್ತು ಅದರ ಸದಸ್ಯರಲ್ಲಿ ಆಯಾ ವ್ಯಾಪ್ತಿಯಲ್ಲಿ (ಪಂಚಾಯತಿ, ವಾರ್ಡ್ ಇತ್ಯಾದಿ) ವಾಸವಿರುವ ಎಲ್ಲಾ ಜಾತಿ, ಧರ್ಮದವರನ್ನೂ ಕಡ್ಡಾಯವಾಗಿ ಒಳಗೊಂಡಿರತಕ್ಕದ್ದು.</li>
+          <li>ಸಂಘದ ದೈನಂದಿನ ಆಡಳಿತ ಮತ್ತು ಕಾರ್ಯಕ್ರಮಗಳ ಅನುಷ್ಠಾನಕ್ಕಾಗಿ ಕನಿಷ್ಠ 7 ಮತ್ತು ಗರಿಷ್ಠ 15 ಸದಸ್ಯರನ್ನೊಳಗೊಂಡ ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಇರತಕ್ಕದ್ದು.</li>
+          <li>ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಯಲ್ಲಿ ಅಧ್ಯಕ್ಷರು, ಉಪಾಧ್ಯಕ್ಷರು, ಕಾರ್ಯದರ್ಶಿ, ಜಂಟಿ ಕಾರ್ಯದರ್ಶಿ, ಖಜಾಂಚಿ ಮತ್ತು ಇತರ ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರು ಇರತಕ್ಕದ್ದು. ಮಹಿಳಾ ಮತ್ತು ಹಿಂದುಳಿದ/ಅಲ್ಪಸಂಖ್ಯಾತ/ಪರಿಶಿಷ್ಟ ವರ್ಗಗಳ ಪ್ರಾತಿನಿಧ್ಯಕ್ಕೆ ಆದ್ಯತೆ ನೀಡತಕ್ಕದ್ದು.</li>
+          <li>ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಯ ಸದಸ್ಯರ ಅಧಿಕಾರಾವಧಿ ಸಾಮಾನ್ಯವಾಗಿ 02 (ಎರಡು) ವರ್ಷಗಳಾಗಿರುತ್ತದೆ ಅಥವಾ ನಿಯಮಾನುಸಾರ ನಿಗದಿಪಡಿಸಲಾದ ಅವಧಿಯವರೆಗೆ ಇರುತ್ತದೆ.</li>
         </ul>
       </div>
 
       <div class="rule-item">
-        <strong>9. ಯುವ ಸಂಘದ ಪ್ರಮುಖ ಕರ್ತವ್ಯ ಹಾಗೂ ಜವಾಬ್ದಾರಿಗಳು:</strong>
+        <strong>9. ಪದಾಧಿಕಾರಿಗಳ ಅಧಿಕಾರ ಮತ್ತು ಕರ್ತವ್ಯಗಳು:</strong>
         <ul class="rule-list">
-          <li>ಪ್ರತಿಯೊಂದು ಸಂಘವು ವಾರ್ಷಿಕ ಚಟುವಟಿಕೆಗಳ ಕ್ಯಾಲೆಂಡರ್ ತಯಾರಿಸಿ ಕ್ರೀಡೆ ಮತ್ತು ಫಿಟ್‌ನೆಸ್, ಸಮುದಾಯ ಅಭಿವೃದ್ಧಿ, ಅರಣ್ಯ ಮತ್ತು ಪರಿಸರ ಸಂರಕ್ಷಣೆ, ಆರೋಗ್ಯ ಮತ್ತು ಯೋಗಕ್ಷೇಮ, ಸಂಸ್ಕೃತಿ ಮತ್ತು ಸಾಮಾಜಿಕ ಸಾಮರಸ್ಯ, ಕೌಶಲ್ಯ ಮತ್ತು ಯುವ ಸಬಲೀಕರಣ ಇತ್ಯಾದಿ ಕ್ಷೇತ್ರಗಳಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವುದು.</li>
-          <li>ಸಂಘದ ಕಾರ್ಯಕ್ರಮಗಳಿಗೆ ಸಂಬಂಧಿಸಿದ ಪಾರದರ್ಶಕ ಲೆಕ್ಕಪತ್ರ ನಿರ್ವಹಣೆ ಹಾಗೂ ಮೇಲ್ಕಂಡ ಕ್ಷೇತ್ರಗಳಲ್ಲಿನ ಪ್ರತಿಯೊಂದು ಚಟುವಟಿಕೆಯ ವರದಿಯನ್ನು ಜಿಯೋ-ಟ್ಯಾಗ್ ಮಾಡಿದ ಫೋಟೋಗಳೊಂದಿಗೆ BJYS ಸಾಫ್ಟ್‌ವೇರ್‌ನಲ್ಲಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಬೇಕು.</li>
-          <li>ಜವಾಬ್ದಾರಿಯುತವಾಗಿ ಅನುದಾನವನ್ನು ಬಳಸಿ ಪಾರದರ್ಶಕತೆಯನ್ನು ಕಾಪಾಡುವುದು.</li>
-          <li>ಸಂಘದ ಹಣದಿಂದ ಖರೀದಿಸಿದ ಯಾವುದೇ ಉಪಕರಣ, ಸಲಕರಣೆ, ಪರಿಕರ, ಸರಂಜಾಮು ಇನ್ನಿತರೆ ಯಾವುದೇ ಆಸ್ತಿಗಳನ್ನು ಹೊಣೆಗಾರಿಕೆಯಿಂದ ಬಳಸುವುದು ಹಾಗೂ ಕಾಪಾಡುವುದು.</li>
-          <li>ಸರ್ಕಾರದ / ಸಮುದಾಯದ ಕಾರ್ಯಕ್ರಮಗಳಲ್ಲಿ ಸಕ್ರಿಯ ಸಹಯೋಗ ನೀಡಬೇಕು.</li>
-          <li>ಸಮುದಾಯದಲ್ಲಿ ಏಕತೆ, ಸಾಮರಸ್ಯ ಮತ್ತು ಸಮಗ್ರ ಅಭಿವೃದ್ಧಿಯನ್ನು ಬೆಳೆಸುವುದು ಹಾಗೂ ಸುರಕ್ಷಿತ, ನೈತಿಕ ಮತ್ತು ಶಿಸ್ತಿನ ಕಾರ್ಯ ನಿರ್ವಹಣೆಯನ್ನು ಖಚಿತಪಡಿಸುವುದು.</li>
-          <li>ಸಂವಿಧಾನದ ಆಶಯಗಳಿಗೆ ಅನುಗುಣವಾಗಿ ಕೆಲಸ ಮಾಡುವುದು.</li>
+          <li><strong>ಅಧ್ಯಕ್ಷರು:</strong> ಸರ್ವ ಸದಸ್ಯರ ಸಭೆ ಮತ್ತು ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸಭೆಗಳ ಅಧ್ಯಕ್ಷತೆ ವಹಿಸುವುದು, ಸಭೆಗಳ ನಡಾವಳಿಗಳಿಗೆ ಸಹಿ ಮಾಡುವುದು ಮತ್ತು ಸಂಘದ ಉದ್ದೇಶಗಳಿಗೆ ಅನುಗುಣವಾಗಿ ಮಾರ್ಗದರ್ಶನ ನೀಡುವುದು.</li>
+          <li><strong>ಕಾರ್ಯದರ್ಶಿ:</strong> ಸಭೆಗಳ ನೋಟೀಸು ಮತ್ತು ನಡಾವಳಿಗಳನ್ನು ಬರೆದಿಡುವುದು, ಸದಸ್ಯರ ವಹಿ ಹಾಗೂ ದಾಖಲೆಗಳನ್ನು ನಿರ್ವಹಿಸುವುದು ಮತ್ತು ನೋಂದಣಾಧಿಕಾರಿಗಳೊಂದಿಗೆ ಅಧಿಕೃತ ಪತ್ರ ವ್ಯವಹಾರ ನಡೆಸುವುದು.</li>
+          <li><strong>ಖಜಾಂಚಿ:</strong> ಸಂಘದ ನಿಧಿ, ಸ್ವೀಕೃತಿ ಮತ್ತು ಪಾವತಿಗಳ ಲೆಕ್ಕಪತ್ರವನ್ನು ನಿರ್ವಹಿಸುವುದು, ಬ್ಯಾಂಕ್ ಖಾತೆಯನ್ನು ಸುಸ್ಥಿತಿಯಲ್ಲಿಡುವುದು ಮತ್ತು ವಾರ್ಷಿಕ ಲೆಕ್ಕಪತ್ರ ಸಿದ್ಧಪಡಿಸುವುದು.</li>
         </ul>
       </div>
 
       <div class="rule-item">
-        <strong>10. ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ:</strong>
-        <ul class="rule-list">
-          <li>ಆಯ್ಕೆಯಾದ ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಯ ಅವಧಿಯ ಕೊನೆಯ ದಿನದ ಮಧ್ಯಾಹ್ನ ಅಥವಾ ಅವಧಿಯ ಮೊದಲ ದಿನದ ಪೂರ್ವಾಹ್ನದಂದು ಅಧಿಕಾರ ವಹಿಸಿಕೊಳ್ಳಬೇಕು.</li>
-          <li>ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಯಲ್ಲಿ ಯಾವುದೇ ಸ್ಥಾನ ತೆರವಾದರೆ ಆ ಸ್ಥಾನಕ್ಕೆ ಸದಸ್ಯರಲ್ಲಿ ಬೇರೆ ಯಾರನ್ನಾದರೂ ಜಿಲ್ಲಾ ಉಸ್ತುವಾರಿ ಸಮಿತಿಯ ನಿರ್ಣಯದ ಮೇರೆಗೆ ನೇಮಿಸಿಕೊಳ್ಳಬಹುದು.</li>
-          <li>ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಯ ಸಾಮಾನ್ಯ ಸಭೆಯನ್ನು ಕುರಿತು ತಿಳುವಳಿಕೆ ಪತ್ರಗಳನ್ನು 07 ದಿನಗಳಿಗೆ ಕಡಿಮೆ ಇಲ್ಲದಂತೆ ಮುಂಚಿತವಾಗಿ ಸದಸ್ಯರಿಗೆ ಕಳುಹಿಸತಕ್ಕದ್ದು. ತಿಳುವಳಿಕೆ ಪತ್ರಗಳನ್ನು ಜಾರಿ ಮಾಡಲು ಆಧುನಿಕ ಸಂವಹನ ಮಾಧ್ಯಮಗಳ ಸಹಾಯವನ್ನು ಪಡೆಯಬಹುದು ಹಾಗೂ ಪ್ರತಿ ತಿಂಗಳಿಗೊಮ್ಮೆ ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರ ಸಭೆಯನ್ನು ಕಡ್ಡಾಯವಾಗಿ ನಡೆಸುವುದು.</li>
-          <li>ತುರ್ತು ಸಂದರ್ಭಗಳಲ್ಲಿ ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಯು ಸಭೆ ಸೇರುವ ಸಮಯವನ್ನು ಇಂತಿಷ್ಟೆ ಮುಂಚಿತವಾಗಿ ಸದಸ್ಯರಿಗೆ ತಿಳಿಯಪಡಿಸಬೇಕು ಎಂಬ ಕಾಲಮಿತಿ ಇರುವುದಿಲ್ಲ. ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಗೆ ಆ ಸಂದರ್ಭವನ್ನು ನಿರ್ಧರಿಸುವ ಅಧಿಕಾರ ಇರುವುದು.</li>
-          <li>ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಯು ಸಂಘದ ಉದ್ದೇಶಗಳ ಈಡೇರಿಕೆಗಾಗಿ ಸದಸ್ಯರಿಂದ, ದಾನಿಗಳಿಂದ, ಖಾಸಗಿ, ಸರ್ಕಾರಿ, ಸರ್ಕಾರೇತರ ಸಂಸ್ಥೆಗಳಿಂದ ನೆರವು, ಕೊಡುಗೆ, ಇತ್ಯಾದಿಗಳನ್ನು ಸ್ವೀಕರಿಸುವ ಅಧಿಕಾರ ಇರುವುದು.</li>
-          <li>ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಆಡಳಿತಾವಧಿಯ ಕೊನೆಯ ಮೂರು ತಿಂಗಳಲ್ಲಿ ಯಾವುದೇ ವಿಧವಾದ ಹೊಸ ಸದಸ್ಯತ್ವವನ್ನು ನೀಡತಕ್ಕದ್ದಲ್ಲ.</li>
-          <li>ಅವಶ್ಯಕತೆ ಕಂಡಾಗ ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸಂಘದ ವಿವಿಧ ಕಾರ್ಯ ಚಟುವಟಿಕೆಗಳನ್ನು ನಿರ್ವಹಿಸುವುದಕ್ಕಾಗಿ ತಮ್ಮಲ್ಲಿಯೇ ಆಗಲೀ ಅಥವಾ ಇತರೆ ಸದಸ್ಯರಿಂದಲೇ ಆಗಲೀ ಕೂಡಿದ ಉಪ ಸಮಿತಿಗಳನ್ನು ರಚಿಸಬಹುದು.</li>
-          <li>ಪ್ರತಿ ತಿಂಗಳಿಗೊಮ್ಮೆ ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸಭೆ ನಡೆಸತಕ್ಕದ್ದು.</li>
-          <li>ಸಂಘದ ಧ್ಯೇಯೋದ್ದೇಶಗಳನ್ನು ಈಡೇರಿಸಲು ಅಗತ್ಯ ಯೋಜನೆಗಳನ್ನು ರೂಪಿಸಿಕೊಳ್ಳುವುದು.</li>
-          <li>ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸಭೆಯಲ್ಲಿ ತಪ್ಪದೆ ಈ ಹಿಂದಿನ ಮಾಹೆಗಳ ಜಮಾ-ಖರ್ಚು ಅನುಮೋದನೆಯನ್ನು ಕಡ್ಡಾಯವಾಗಿ ಪಡೆಯಬೇಕು.</li>
-          <li>ಸಂಘದ ಯಾವುದೇ ಹಣಕಾಸಿನ ಠೇವಣಿ, ಖರ್ಚು ಇತ್ಯಾದಿಗಳ ಬಗ್ಗೆ ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಯ ಅನುಮೋದನೆಯನ್ನು ಪಡೆಯದ ಹೊರತು ವಿನಿಯೋಗಿಸುವುದಾಗಲೀ ಅಥವಾ ಖರ್ಚು ಮಾಡತಕ್ಕದ್ದಲ್ಲ.</li>
-          <li>ಪ್ರತಿ ವರ್ಷ ಸರ್ವ ಸದಸ್ಯರ ಸಭೆಯಲ್ಲಿ ಹಣಕಾಸಿನ ಜಮಾ ಖರ್ಚಿನ ಬಗ್ಗೆ ಅನುಮೋದನೆಯನ್ನು ಪಡೆಯತಕ್ಕದ್ದು. ಹಣಕಾಸಿನ ಜಮಾ ಖರ್ಚುಗಳನ್ನು ಡಬಲ್ ಎಂಟ್ರಿ ವ್ಯವಸ್ಥೆ ಮೂಲಕ ನಿರ್ವಹಿಸುವುದು.</li>
-        </ul>
+        <p><strong>10. ಸಭೆಗಳು ಮತ್ತು ಕೋರಂ:</strong> ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸಭೆಯನ್ನು ಕನಿಷ್ಠ ತ್ರೈಮಾಸಿಕಕ್ಕೊಮ್ಮೆ ಮತ್ತು ವಾರ್ಷಿಕ ಸರ್ವ ಸದಸ್ಯರ ಸಭೆಯನ್ನು ವರ್ಷಕ್ಕೊಮ್ಮೆ ಕರೆಯತಕ್ಕದ್ದು. ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸಭೆಗೆ ಒಟ್ಟು ಸದಸ್ಯರಲ್ಲಿ ಕನಿಷ್ಠ ಶೇ. 50ರಷ್ಟು ಹಾಜರಾತಿ ಇರಬೇಕು.</p>
       </div>
 
       <div class="rule-item">
-        <strong>11. ಹಣಕಾಸು ನಿರ್ವಹಣೆ:</strong>
-        <ul class="rule-list">
-          <li>ಸಂಘದ ಹೆಸರಿನಲ್ಲಿ ಯಾವುದಾದರೂ ಒಂದು ಷೆಡ್ಯೂಲ್ಡ್ / ರಾಷ್ಟ್ರೀಕೃತ / ಕೋ-ಆಪರೇಟಿವ್ (ಸಹಕಾರ ಸಂಘದ) ಬ್ಯಾಂಕಿನಲ್ಲಿ ಒಂದು ಖಾತೆಯನ್ನು ತೆರೆದು ಆ ಖಾತೆಯಲ್ಲಿ ಸಂಘದ ಹಣವನ್ನು ಜಮಾ ಮಾಡಿ ಸಂಘದ ಕಾರ್ಯಕ್ರಮಗಳಿಗೆ ಹಣ ಬೇಕಾದಾಗ ಸಂಘದ ಅಧ್ಯಕ್ಷರು ಮತ್ತು ಕಾರ್ಯದರ್ಶಿ ಜಂಟಿ ಸಹಿಯೊಡನೆ ಹಣವನ್ನು ಪಡೆಯಬಹುದು.</li>
-          <li>ಎಲ್ಲಾ ಅನುದಾನಗಳು, ಸದಸ್ಯತ್ವ ಶುಲ್ಕಗಳು ಮತ್ತು ಇತರ ಅಧಿಕೃತ ಸ್ವೀಕೃತಿಗಳನ್ನು ನೇರವಾಗಿ ಸೊಸೈಟಿಯ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಜಮೆ ಮಾಡಬೇಕು. ಸೊಸೈಟಿಯ ವ್ಯವಹಾರಗಳಿಗಾಗಿ ವೈಯಕ್ತಿಕ ಖಾತೆಗಳನ್ನು ಬಳಸಬಾರದು.</li>
-          <li>ಅನುದಾನವನ್ನು ಕೇವಲ ಸಂಘದ ಅನುಮೋದಿತ ಚಟುವಟಿಕೆಗಳಿಗೆ ಮಾತ್ರ, ಹಾಗೂ ನಿಗದಿತ ಆರ್ಥಿಕ ನಿಯಮಗಳು ಮತ್ತು ಅನುದಾನದ ಷರತ್ತುಗಳಿಗೆ ಅನುಗುಣವಾಗಿ ಬಳಸಬೇಕು. ವೆಚ್ಚಗಳಿಗೆ ಸೂಕ್ತವಾದ ಬಿಲ್‌ಗಳು, ವೋಚರ್‌ಗಳು ಮತ್ತು ರಸೀದಿಗಳ ಆಧಾರವಿರಬೇಕು.</li>
-          <li>ಖಜಾಂಚಿಯವರು ಕಾರ್ಯದರ್ಶಿಗಳ ಸಹಯೋಗದೊಂದಿಗೆ ಎಲ್ಲಾ ಸ್ವೀಕೃತಿಗಳು ಮತ್ತು ವೆಚ್ಚಗಳ ನಿಖರವಾದ ಲೆಕ್ಕಪತ್ರಗಳನ್ನು ನಿರ್ವಹಿಸಬೇಕು. ಬ್ಯಾಂಕ್ ವ್ಯವಹಾರಗಳನ್ನು ನಿಯಮಿತವಾಗಿ ಪರಿಶೀಲಿಸಿ ಹೊಂದಾಣಿಕೆ (reconciliation) ಮಾಡಬೇಕು ಮತ್ತು ಆರ್ಥಿಕ ದಾಖಲೆಗಳನ್ನು ಪರಿಶೀಲನೆ ಹಾಗೂ ಲೆಕ್ಕಪರಿಶೋಧನೆಗೆ (audit) ಲಭ್ಯವಿರುವಂತೆ ಇಡಬೇಕು.</li>
-          <li>ಯಾವುದೇ ಆರ್ಥಿಕ ಅಕ್ರಮ ಅಥವಾ ಅನುದಾನದ ದುರ್ಬಳಕೆಯ ಶಂಕೆ ಕಂಡುಬಂದಲ್ಲಿ, ಅನ್ವಯವಾಗುವ ನಿಯಮಗಳ ಪ್ರಕಾರ ಅಗತ್ಯ ಕ್ರಮ ಕೈಗೊಳ್ಳಲು ಸಂಬಂಧಪಟ್ಟ ಪ್ರಾಧಿಕಾರಕ್ಕೆ ವರದಿ ಮಾಡಬೇಕು.</li>
-          <li>ಸಂಘದ ಕಾರ್ಯನಿರ್ವಹಣೆಗೆ ಸಂಬಂಧಿಸಿದಂತೆ, ಯಾವುದೇ ಕಾನೂನು ಪ್ರಕ್ರಿಯೆಗಳು, ದೂರುಗಳು, ವಿಚಾರಣೆಗಳು ಅಥವಾ ಸಮಸ್ಯೆಗಳು ಕಂಡುಬಂದಲ್ಲಿ, ವಿಷಯವನ್ನು ಪರಿಶೀಲಿಸಿ ಇತ್ಯರ್ಥಪಡಿಸುವವರೆಗೂ ಸಂಬಂಧಪಟ್ಟ ಸಂಘಕ್ಕೆ ಅನುದಾನ ಬಿಡುಗಡೆಯನ್ನು ತಡೆಹಿಡಿಯಲಾಗುತ್ತದೆ.</li>
-        </ul>
+        <p><strong>11. ನಿಧಿ ಮತ್ತು ಬ್ಯಾಂಕ್ ಖಾತೆ:</strong> ಸದಸ್ಯತ್ವ ಶುಲ್ಕ, ದೇಣಿಗೆಗಳು, ಅನುದಾನಗಳು ಮತ್ತು ಕಾರ್ಯಕ್ರಮಗಳ ಮೂಲಕ ಸಂಗ್ರಹವಾದ ಹಣವನ್ನು ಸಂಘದ ಹೆಸರಿನಲ್ಲಿ ರಾಷ್ಟ್ರೀಕೃತ/ಸಹಕಾರ ಬ್ಯಾಂಕ್ ಖಾತೆಯಲ್ಲಿ ಜಮಾ ಮಾಡತಕ್ಕದ್ದು. ಬ್ಯಾಂಕ್ ಖಾತೆಯನ್ನು ಅಧ್ಯಕ್ಷರು ಮತ್ತು ಕಾರ್ಯದರ್ಶಿ/ಖಜಾಂಚಿ ಜಂಟಿಯಾಗಿ ಅಥವಾ ಬೈಲಾ ನಿರ್ಣಯದಂತೆ ನಿರ್ವಹಿಸತಕ್ಕದ್ದು.</p>
       </div>
 
       <div class="rule-item">
-        <strong>12. ಲೆಕ್ಕ ಪರಿಶೋಧನೆ:</strong>
-        <ul class="rule-list">
-          <li>ಸಂಘದ ಆಡಳಿತ ಮತ್ತು ಹಣಕಾಸು ವರ್ಷವು ಏಪ್ರಿಲ್ 01 ರಿಂದ ಮಾರ್ಚ್ 31 ಇರುತ್ತದೆ. ಕರ್ನಾಟಕ ಸಂಘಗಳ ನೋಂದಣಿ ಕಾಯ್ದೆ 1960 ರ ಕಲಂ 11 ರನ್ವಯ ಪ್ರತಿ ಹಣಕಾಸು ವರ್ಷ ಅಂತ್ಯಗೊಂಡ ಆರು ತಿಂಗಳೊಳಗಾಗಿ ಸಂಘದ ಲೆಕ್ಕ ಪರಿಶೋಧನೆ ನಡೆಸತಕ್ಕದ್ದು.</li>
-          <li>ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಯು ಒಬ್ಬ ಲೆಕ್ಕ ಪರಿಶೋಧಕರನ್ನು ನೇಮಿಸುವುದು. ಅಂತಹವರು ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಯ ಸದಸ್ಯರಾಗಿರಬಾರದು.</li>
-          <li>ಲೆಕ್ಕ ಪರಿಶೋಧಕರು, ಸಂಘದ ಆಸ್ತಿ ಮತ್ತು ಜವಾಬ್ದಾರಿ ತಃಖ್ಯೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಲೆಕ್ಕಪತ್ರಗಳನ್ನು ತಯಾರಿಸುವುದು ಮತ್ತು ಅದನ್ನು ವಾರ್ಷಿಕ ಸಭೆಗೆ ಒಪ್ಪಿಸುವುದು.</li>
-          <li>ಸಂಘದ ಲೆಕ್ಕ ಪತ್ರಗಳ ಬಗ್ಗೆ ವಿವರಣೆಯೇನಾದರೂ ಬೇಕಾದಲ್ಲಿ ಸದಸ್ಯರಲ್ಲಿ ಯಾರೇ ಆಗಲಿ ಅಧ್ಯಕ್ಷರು ಅಥವಾ ಕಾರ್ಯದರ್ಶಿಯವರ ಮೂಲಕ ಪಡೆಯಬಹುದು.</li>
-          <li>ಸಂಘದ ಲೆಕ್ಕಪತ್ರಗಳ ಹಾರ್ಡ್‌ಕಾಪಿಗಳನ್ನು ಸಂಘದ ಕಾರ್ಯಾಲಯದಲ್ಲಿ ಕಟ್ಟುನಿಟ್ಟಾಗಿ ಸಂರಕ್ಷಿಸುವುದು.</li>
-          <li>ಸಂಘದ ಲೆಕ್ಕಪತ್ರಗಳನ್ನು ಸರ್ವ ಸದಸ್ಯರ ಸಾಮಾನ್ಯ ಸಭೆಯಲ್ಲಿ ಮಂಡಿಸಿ ಅನುಮೋದನೆ ಪಡೆದು ಕರ್ನಾಟಕ ಸಂಘಗಳ ನೋಂದಣಿ ಕಾಯ್ದೆ 1960 ರ ರೀತ್ಯಾ ಸರ್ಕಾರಕ್ಕೆ ವರದಿ ಮಾಡುವುದು.</li>
-          <li>ತಪಾಸಣೆ ಮಾಡಿದ ಎಲ್ಲಾ ಲೆಕ್ಕಪತ್ರಗಳನ್ನು BJYS website ನಲ್ಲಿ ಅಪ್‌ಲೋಡ್ ಮಾಡುವುದು.</li>
-          <li>ಸಂಘದ ಎಲ್ಲಾ ದಾಖಲೆಗಳು ಮಾಹಿತಿ ಹಕ್ಕು ಅಧಿನಿಯಮ, 2005 ಕಾಯ್ದೆಗೆ ಒಳಪಡುತ್ತವೆ.</li>
-        </ul>
+        <p><strong>12. ಲೆಕ್ಕಪರಿಶೋಧನೆ ಮತ್ತು ವಾರ್ಷಿಕ ವರದಿ:</strong> ಪ್ರತಿ ಆರ್ಥಿಕ ವರ್ಷದ (ಏಪ್ರಿಲ್ 1 ರಿಂದ ಮಾರ್ಚ್ 31) ಅಂತ್ಯದಲ್ಲಿ ಸಂಘದ ಆಯವ್ಯಯ ಪಟ್ಟಿ ಮತ್ತು ಲೆಕ್ಕಪತ್ರಗಳನ್ನು ಲೆಕ್ಕಪರಿಶೋಧನೆಗೊಳಪಡಿಸಿ, ಕರ್ನಾಟಕ ಸಂಘಗಳ ನೋಂದಣಿ ಕಾಯಿದೆ 1960ರ ನಿಯಮಾನುಸಾರ ವಾರ್ಷಿಕ ವರದಿ ಮತ್ತು ಸದಸ್ಯರ ಪಟ್ಟಿಯನ್ನು ಸಂಬಂಧಪಟ್ಟ ನೋಂದಣಾಧಿಕಾರಿಗಳಿಗೆ ಸಲ್ಲಿಸತಕ್ಕದ್ದು.</p>
       </div>
 
       <div class="rule-item">
-        <strong>13. ಸರ್ವ ಸದಸ್ಯರ ಸಭೆ:</strong>
-        <ul class="rule-list">
-          <li>ಸರ್ವ ಸದಸ್ಯರ ಸಭೆಯನ್ನು ಹಣಕಾಸು ವರ್ಷದ ಅವಧಿ ಮುಗಿದ 06 ತಿಂಗಳೊಳಗಾಗಿ ಅಂದರೆ ಪ್ರತಿ ವರ್ಷ ಸೆಪ್ಟೆಂಬರ್ ತಿಂಗಳೊಳಗಾಗಿ ನಡೆಸತಕ್ಕದ್ದು. ಸದಸ್ಯರಿಗೆಲ್ಲಾ ತಿಳುವಳಿಕೆ ಪತ್ರಗಳನ್ನು ಸಭೆ ಸೇರುವುದಕ್ಕೆ 21 ದಿವಸ ಮುಂಚಿತವಾಗಿ ಕಳುಹಿಸತಕ್ಕದ್ದು.</li>
-          <li>ಹಿಂದಿನ ವರ್ಷದ ಆದಾಯ ವೆಚ್ಚ ಪಟ್ಟಿಯನ್ನು ಸರ್ಕಾರದಿಂದ ಮಾನ್ಯತೆ ಪಡೆದ ಲೆಕ್ಕ ಪರಿಶೋಧಕರಿಂದ ತಯಾರು ಮಾಡಿರುವುದನ್ನು ಸಭೆ ಚರ್ಚಿಸಿ ಅನುಮೋದಿಸುವುದು. ಸಂಘವು ಆ ವರ್ಷದಲ್ಲಿ ಸಾಧಿಸಿರುವ ಪ್ರಗತಿಯನ್ನು ಅವಲೋಕಿಸುವುದು.</li>
-          <li>ವಾರ್ಷಿಕ ಸರ್ವ ಸದಸ್ಯರ ಸಭೆಯಲ್ಲಿ ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರನ್ನು ಆರಿಸುವುದು. ಮುಂದಿನ ವರ್ಷದ ಆಯ-ವ್ಯಯವನ್ನು ಮಂಡಿಸುವುದು.</li>
-        </ul>
+        <p><strong>13. ಉಪನಿಯಮಗಳ (Bye-law) ತಿದ್ದುಪಡಿ:</strong> ಸಂಘದ ಉಪನಿಯಮಗಳಿಗೆ ತಿದ್ದುಪಡಿ ತರಬೇಕಾದಲ್ಲಿ ಸರ್ವ ಸದಸ್ಯರ ವಿಶೇಷ ಸಭೆಯಲ್ಲಿ ಬಹುಮತದ ನಿರ್ಣಯ ಅಂಗೀಕರಿಸಿ, ಕರ್ನಾಟಕ ಸಂಘಗಳ ನೋಂದಣಿ ಕಾಯಿದೆ 1960ರ ವಿಧಿಗಳಂತೆ ನೋಂದಣಾಧಿಕಾರಿಗಳ ಅನುಮೋದನೆ ಪಡೆಯತಕ್ಕದ್ದು.</p>
       </div>
 
       <div class="rule-item">
-        <p><strong>14. ಸರ್ವ ಸದಸ್ಯರ ಸಭೆ ನಿರ್ದಿಷ್ಟ ಸಂಖ್ಯೆ (Quorum):</strong> ಪ್ರತಿಯೊಂದು ಸರ್ವ ಸದಸ್ಯರ ಸಭೆಯಲ್ಲಿ 1/3 ಭಾಗದಷ್ಟು ಸದಸ್ಯರು ಕಡಿಮೆ ಇಲ್ಲದಂತೆ ಹಾಜರಿರಬೇಕು. ಯಾವ ಸಭೆಯಲ್ಲಿಯೇ ಆಗಲಿ ನಿಗದಿತ ಕಾಲದ ನಂತರ ಅರ್ಧ ಗಂಟೆಯೊಳಗಾಗಿ ಈ ಅವಶ್ಯ ಸಂಖ್ಯೆಯಷ್ಟು ಸದಸ್ಯರು ಹಾಜರಾಗದಿದ್ದರೆ ಆ ಸಭೆಯನ್ನು ಮುಂದಕ್ಕೆ ಹಾಕತಕ್ಕದ್ದು. ಮುಂದಕ್ಕೆ ಹಾಕಿದ ಸಭೆಯ ದಿನ, ಕಾಲ, ವೇಳೆ ಇವುಗಳನ್ನು ಅಧ್ಯಕ್ಷರು ನಿಶ್ಚಯಿಸಿ ಏಳು ದಿನಗಳ ನೋಟೀಸನ್ನು ಕಳುಹಿಸತಕ್ಕದ್ದು. ಈ ರೀತಿ ಮುಂದುವರಿದ ಸಭೆಯಲ್ಲಿ ಅವಶ್ಯಕವಾದ ಕೋರಂ ಇಲ್ಲದೆ ಇದ್ದರೂ ಸಭೆಯನ್ನು ನಡೆಸತಕ್ಕದ್ದು. ಮುಂದಿನ ಸಭೆಯಲ್ಲಿ ಹೊಸ ವಿಷಯ ಯಾವುದನ್ನು ಚರ್ಚೆಗೆ ತರತಕ್ಕದ್ದಲ್ಲ.</p>
-      </div>
-
-      <div class="rule-item">
-        <p><strong>15. ಸದಸ್ಯರು ಮತ ಚಲಾಯಿಸುವ ಮತ್ತು ಅಭ್ಯರ್ಥಿಯಾಗುವ ಅಧಿಕಾರ:</strong> ಸರ್ವ ಸದಸ್ಯರ ಸಭೆಯಲ್ಲಿ ಮತ್ತು ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಯ ಚುನಾವಣೆಯಲ್ಲಿ ಭಾಗವಹಿಸುವ ಅಧಿಕಾರವು ತಮ್ಮ ಸದಸ್ಯತ್ವ ಶುಲ್ಕವನ್ನು ಪೂರ್ತಿಯಾಗಿ ಸಲ್ಲಿಸಿ ಮತದಾರರ ಪಟ್ಟಿಯಲ್ಲಿ ಹೆಸರುಳ್ಳ ಸದಸ್ಯರಿಗೆ ಮಾತ್ರ ಇರತಕ್ಕದ್ದು. ಎಲ್ಲಾ ತೀರ್ಮಾನಗಳು ಸಭೆಯಲ್ಲಿರುವ ಸದಸ್ಯರ ಬಹುಮತ ನಿರ್ಣಯದ ಮೇರೆಗೆ ಆಗತಕ್ಕದ್ದು. ಬೈಲಾ ತಿದ್ದುಪಡಿ ಮಾಡಲು ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಗಾಗಲೀ, ಸರ್ವ ಸದಸ್ಯರ ಸಮಿತಿಗಾಗಲೀ ಅಧಿಕಾರ ಇರುವುದಿಲ್ಲ. ಈ ಅಧಿಕಾರವು ಸರ್ಕಾರಕ್ಕೆ ಮಾತ್ರ ಇರುತ್ತದೆ.</p>
-      </div>
-
-      <div class="rule-item">
-        <p><strong>16. ವಿಶೇಷ ಸಭೆ:</strong> ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಗೆ ಅವಶ್ಯವೆಂದು ಕಂಡು ಬಂದಾಗ ಅಥವಾ ಮತ ಕೊಡುವ ಅಧಿಕಾರವುಳ್ಳ ಸದಸ್ಯರ ಸಂಖ್ಯೆ 1/3 ರಷ್ಟು ಸದಸ್ಯರು ಬರಹದ ಮೂಲಕ ಅಪೇಕ್ಷಿಸಿದಾಗ ಅಥವಾ ಸಂಘದ ನೋಂದಣಾಧಿಕಾರಿಗಳ ಆಜ್ಞೆಯ ಮೇರೆಗೆ ಆಕ್ಷೇಪಣೆ ಪತ್ರ ಬಂದ 30 ದಿನಗಳೊಳಗಾಗಿ ವಿಶೇಷ ಸರ್ವ ಸದಸ್ಯರ ಸಭೆಯನ್ನು ಕರೆಯಲು ಕನಿಷ್ಠ ಪಕ್ಷ 21 ದಿನಗಳ ನೋಟೀಸನ್ನು ಎಲ್ಲಾ ಸದಸ್ಯರಿಗೂ ಕಳುಹಿಸತಕ್ಕದ್ದು. ನೋಟೀಸಿನಲ್ಲಿ ಸಭೆ ಸೇರತಕ್ಕ ಸ್ಥಳ, ದಿನಾಂಕ, ವೇಳೆ ಮತ್ತು ಚರ್ಚಿಸತಕ್ಕ ವಿಷಯಗಳನ್ನು ನಮೂದಿಸತಕ್ಕದ್ದು. ಯಾರಿಗಾದರೂ ನೋಟೀಸು ತಲುಪಿಲ್ಲ ಎಂಬ ಒಂದೇ ಕಾರಣದಿಂದ ಸಭೆಯ ಕಾರ್ಯಕಲಾಪಗಳು ಅಸಿಂಧುವಾಗಲಾರವು. ನೋಟೀಸನ್ನು ಜಾರಿ ಮಾಡಲು ಆಧುನಿಕ ಸಂವಹನ ಮಾಧ್ಯಮಗಳ ಸಹಾಯವನ್ನು ಪಡೆಯಬಹುದಾಗಿದೆ.</p>
-      </div>
-
-      <div class="rule-item">
-        <p><strong>17. ತಿದ್ದುಪಡಿ:</strong> 1960 ರ ಕರ್ನಾಟಕ ಸಂಘಗಳ ನೋಂದಣಿ ಕಾಯಿದೆಯ 9 ಮತ್ತು 10 ರ ವಿಧಿಗಳನ್ವಯ ಕ್ರಮ ಕೈಗೊಂಡು ನಿವೇದನಾ ಪತ್ರಿಕೆ ಮತ್ತು ನಿಬಂಧನೆಗಳನ್ನು ಅವಶ್ಯವೆನಿಸಿದರೆ ಬದಲಾಯಿಸಬಹುದು. ಈ ಅಧಿಕಾರವು ಸರ್ಕಾರಕ್ಕೆ ಮಾತ್ರ ಇರುತ್ತದೆ. ಆದಾಯ ತೆರಿಗೆ ಕಾಯಿದೆ 1961ರ ವಿಧಿ 2(15), 11, 12 ಮತ್ತು 80(ಜಿ) ಅವಕಾಶಗಳಿಗೆ ವಿರುದ್ಧವಾಗಿ ಯಾವುದೇ ತಿದ್ದುಪಡಿಗಳು ಸಂಸ್ಥೆಯ ಮೇಮೊರಾಂಡಮ್ ಆಫ್ ಅಸೋಸಿಯೇಷನ್, ಬೈಲಾ, ನಿಯಮ ನಿಬಂಧನೆಗಳಿಗೆ ಮಾಡಬಾರದು, ಕಾಲ ಕಾಲಕ್ಕೆ ಆಗುವ ತಿದ್ದುಪಡಿಗಳನ್ನು ಪಾಲಿಸುವುದು. ಯಾವುದೇ ತಿದ್ದುಪಡಿಗಳನ್ನು ಆದಾಯ ತೆರಿಗೆ ಆಯುಕ್ತರ ಪೂರ್ವಾನುಮತಿಯಿಲ್ಲದೇ ಮಾಡಬಾರದು.</p>
-      </div>
-
-      <div class="rule-item">
-        <p><strong>18. ವಿಸರ್ಜನೆ:</strong> ಸಂಘವನ್ನು 1960ರ ಕರ್ನಾಟಕ ಸಂಘಗಳ ನೋಂದಣಿ ಕಾಯಿದೆಯ 22 ಮತ್ತು 23ನೇ ವಿಧಿಗಳನ್ವಯ ಕ್ರಮ ಕೈಗೊಂಡು ವಿಸರ್ಜಿಸಬಹುದು. ಸಂಘವನ್ನು ಒಂದು ವೇಳೆ ಮುಚ್ಚುವುದು ಅಥವಾ ವಿಸರ್ಜನೆ ಮಾಡಬೇಕಾದರೆ ಸಂಸ್ಥೆಯ ಆಸ್ತಿ, ಸ್ವತ್ತುಗಳನ್ನು ಯಾವುದೇ ಕಾರಣದಿಂದ ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಯ ಸದಸ್ಯರಾಗಲೀ ಅಥವಾ ಯಾರಿಗೆ ಆಗಲಿ ವಿತರಿಸತಕ್ಕದ್ದಲ್ಲ / ವರ್ಗಾಯಿಸತಕ್ಕದ್ದಲ್ಲ. ವಿಸರ್ಜನೆಗೊಂಡ ಸಂಘಗಳ ಆಸ್ತಿ, ಸ್ವತ್ತುಗಳ ಮಾಲೀಕತ್ವ ಸಂಪೂರ್ಣ ಸರ್ಕಾರದ್ದಾಗಿರುತ್ತದೆ.</p>
-      </div>
-
-      <div class="rule-item">
-        <p><strong>19. ಸಂಯೋಜನೆ:</strong> ಸಂಘದ ಧ್ಯೇಯೋದ್ದೇಶಗಳ ನಿರ್ವಹಣೆಗಾಗಿ ರಾಜ್ಯ ಸರ್ಕಾರದಿಂದಾಗಲಿ, ಕೇಂದ್ರ ಸರ್ಕಾರದಿಂದಾಗಲಿ, ಇನ್ನಿತರೆ ಸಂಘ ಸಂಸ್ಥೆಗಳಿಂದಾಗಲಿ ಅನುದಾನ / ಸಿಎಸ್‌ಆರ್ ನಿಧಿಗಳಿಂದ ಅನುದಾನ ಸ್ವೀಕರಿಸಬಹುದಾಗಿದೆ.</p>
-      </div>
-
-      <div class="rule-item">
-        <p><strong>20. ಫಲಾನುಭವಿಗಳು:</strong> ಸಂಘದ ಸೌಲಭ್ಯಗಳು ನಿಯಮಾವಳಿಗೊಳಪಟ್ಟು ಧರ್ಮ, ಜಾತಿ, ಮತ ಭೇದವಿಲ್ಲದೆ ಎಲ್ಲರಿಗೂ ದೊರೆಯತಕ್ಕದ್ದು.</p>
-      </div>
-
-      <div class="rule-item">
-        <p><strong>21. ಹಣ ವಿನಿಯೋಗ ಬಳಸುವಿಕೆ:</strong> ಸಂಸ್ಥೆಯ ಹಣ ಮತ್ತು ಆದಾಯಗಳನ್ನು ಸಂಸ್ಥೆಯ ಉದ್ದೇಶಗಳಿಗೆ ಮಾತ್ರ ವಿನಿಯೋಗಿಸತಕ್ಕದ್ದು. ಯಾವುದೇ ಕಾರಣಕ್ಕೆ ಸಂಸ್ಥೆಯ ಸದಸ್ಯರ ವೇತನಕ್ಕಾಗಲೀ, (ಪದನಿಮಿತ್ತ ಕಾರ್ಯದರ್ಶಿ / ಮಾರ್ಗದರ್ಶಕರ ಗೌರವಧನವನ್ನು ಹೊರತು ಪಡಿಸಿ) ಆದಾಯ ಬಡ್ಡಿ ಭಾಗ ಮುಂತಾದವುಗಳಿಗೆ ಕೊಡಬಾರದು. ಸಂಘದ ಕಾರ್ಯದರ್ಶಿಯ ಗೌರವಧನ ಹಾಗೂ ಸರ್ಕಾರಕ್ಕೆ ಪಾವತಿಸುವ ಫೈಲಿಂಗ್ ಶುಲ್ಕವನ್ನು ಸಂಘದಿಂದ ಭರಿಸತಕ್ಕದ್ದು.</p>
-      </div>
-
-      <div class="rule-item">
-        <strong>22. ಪದಾಧಿಕಾರಿಗಳ ಅಧಿಕಾರ ಮತ್ತು ಕರ್ತವ್ಯಗಳು:</strong>
-        <ul class="rule-list">
-          <li><strong>ಅಧ್ಯಕ್ಷರು:</strong> ಸಂಘಕ್ಕೆ ಸಂಬಂಧಪಟ್ಟ ಎಲ್ಲಾ ಸಭೆಗಳನ್ನು ನಡೆಸುವುದು. ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಯ ಸಭೆಗಳನ್ನು ನಡೆಸುವುದು. ಸಂಘಕ್ಕೆ ಸಂಬಂಧಪಟ್ಟ ವ್ಯವಹಾರಗಳಲ್ಲಿ ಮಾರ್ಗದರ್ಶನ ಮತ್ತು ಮೇಲ್ವಿಚಾರಣೆಯನ್ನು ನಡೆಸುವುದರ ಜೊತೆಗೆ ನಿರ್ಣಾಯಕ ಮತವನ್ನು ಚಲಾಯಿಸುವ ಅಧಿಕಾರ ಹೊಂದಿರುತ್ತಾರೆ. ವಿಶೇಷ ಸಂದರ್ಭಗಳಲ್ಲಿ ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸಭೆಯನ್ನು ಕರೆಯುವ ಅಧಿಕಾರ ಹೊಂದಿರುತ್ತಾರೆ. ಇಲಾಖೆ, ಸರ್ಕಾರ, ಸರ್ಕಾರೇತರ ಸಂಸ್ಥೆಗಳಾದರೆ ಸಂಘದ ಧ್ಯೇಯೋದ್ದೇಶಗಳ ಈಡೇರಿಕೆಗೆ ಪತ್ರ ವ್ಯವಹಾರ ನಡೆಸುವುದು, ಪ್ರತಿ ವರ್ಷ ತಪ್ಪದೇ ಸಂಘದ ಲೆಕ್ಕಪರಿಶೋಧನೆ, ಆರ್ಥಿಕ ತಃಖ್ಯೆಗಳು, ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಪಟ್ಟಿ, ಸರ್ವ ಸದಸ್ಯರ ಸಭೆಯ ನಡವಳಿಯನ್ನು ಕಾರ್ಯದರ್ಶಿಗಳೊಂದಿಗೆ ಸೇರಿ ಜಿಲ್ಲಾ ನೋಂದಣಾಧಿಕಾರಿಗಳಿಗೆ ಸಲ್ಲಿಸುವುದು. ಕರ್ನಾಟಕ ಸಂಘಗಳ ನೋಂದಣಿ ಕಾಯಿದೆ, 1960ರ ರೀತ್ಯಾ ಆಯಾಯ ಕಾಲಕ್ಕೆ ನಿರ್ವಹಿಸಬೇಕಾದ ಸಂಸ್ಥೆಯ ಜವಾಬ್ದಾರಿಗಳನ್ನು ನಿರ್ವಹಿಸುವುದು.</li>
-          <li><strong>ಉಪಾಧ್ಯಕ್ಷರು:</strong> ಸಂಘದ ಕೆಲಸಗಳಲ್ಲಿ ಅಧ್ಯಕ್ಷರಿಗೆ ನೆರವಾಗುವುದು ಮತ್ತು ಅವರ ಗೈರು ಹಾಜರಿಯಲ್ಲಿ ಅಧ್ಯಕ್ಷರ ಕರ್ತವ್ಯ ನಿರ್ವಹಿಸುವುದು.</li>
-          <li><strong>ಕಾರ್ಯದರ್ಶಿ:</strong> ಸಂಘದ ಕಾರ್ಯದರ್ಶಿಯು ಕಡ್ಡಾಯವಾಗಿ ಸರ್ಕಾರಿ ನೌಕರರಾಗಿರತಕ್ಕದ್ದು. ಕಾರ್ಯದರ್ಶಿಯವರು, ಪ್ರತಿ ತಿಂಗಳಿಗೊಮ್ಮೆ ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸಭೆ ಕರೆಯುವುದು, ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಯ ಎಲ್ಲಾ ಸದಸ್ಯರಿಗೆ ಸಭೆಯ ವಿಷಯ ಸೂಚಿಯ ಬಗ್ಗೆ ತಿಳುವಳಿಕೆ ನೋಟೀಸ್ ಜಾರಿಗೊಳಿಸುವುದು. ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸಭೆಯ ವಿಷಯ ಸೂಚಿಯಂತೆ ತೀರ್ಮಾನಗಳನ್ನು ನಡವಳಿ ಪುಸ್ತಕದಲ್ಲಿ ಬರೆಯುವುದು, ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸಭೆಯಲ್ಲಿ ಸಂಘದ ಪ್ರತಿ ಮಾಹೆಯ ಜಮಾ ಖರ್ಚು ಅನುಮೋದನೆ ಪಡೆಯುವುದು. ಪ್ರತಿ ವರ್ಷ ಸರ್ವ ಸದಸ್ಯರ ಸಭೆಯನ್ನು ನಿಗದಿತ ಅವಧಿಗೆ ನಡೆಸುವುದು. ಸರ್ಕಾರದ ಹಣ ದುರುಪಯೋಗವಾಗದಂತೆ ನೋಡಿಕೊಳ್ಳುವುದು ಹಾಗೂ ಸಂಘದ ಲೆಕ್ಕಪರಿಶೋಧನೆ ಮೇಲುಸ್ತುವಾರಿ ವಹಿಸುವುದು.</li>
-        </ul>
-      </div>
-
-      <div class="rule-item">
-        <p><strong>23. ಕಾನೂನು ಕ್ರಮ:</strong> ಯಾರಾದರೂ ಸಮಿತಿಯ ಸದಸ್ಯರು ಅಥವಾ ಇನ್ನಿತರೆ ಸದಸ್ಯರು ಕಾನೂನಿನ ವಿರುದ್ಧ ಕೆಲಸ ಮಾಡಿದರೆ ಅಥವಾ ಸರ್ಕಾರದಿಂದ ನೀಡುವ ಅನುದಾನದ ಹಣವನ್ನು ದುರುಪಯೋಗ ಮಾಡಿದರೆ ಅವರ ಮೇಲೆ ಸೂಕ್ತ ಕಾನೂನು ಕ್ರಮ ತೆಗೆದುಕೊಳ್ಳಲಾಗುವುದು. ಅಂತವರ ವಿರುದ್ಧ ಕರ್ನಾಟಕ ಸಂಘಗಳ ನೋಂದಣಿ ಕಾಯಿದೆ 1960 ರ ಕಲಂ 25 ರ ರೀತ್ಯಾ ವಿಚಾರಣೆ ನಡೆಸಿ ವರದಿಯ ಮೇಲೆ ಕಾನೂನು ಕ್ರಮ ತೆಗೆದುಕೊಳ್ಳಲಾಗುವುದು. ಸಂಘದಲ್ಲಿ ಯಾವುದೇ ಕಾನೂನು ಉಲ್ಲಂಘನೆ, ದುರಾಡಳಿತ, ಆಡಳಿತಾತ್ಮಕ ಸಮಸ್ಯೆಗಳು ಉಂಟಾಗಿದ್ದಲ್ಲಿ ಅಥವಾ ಆರ್ಥಿಕ ಅವ್ಯವಹಾರ / ದುರುಪಯೋಗದ ಸಂದರ್ಭದಲ್ಲಿ ಯಾವುದೇ ಸಂಘದ ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಯನ್ನು ರದ್ದು ಗೊಳಿಸಲು ಅಥವಾ ಅದರ ಅಧ್ಯಕ್ಷರು, ಇತರೆ ಪದಾಧಿಕಾರಿಗಳು ಅಥವಾ ಯಾವುದೇ ಸಮಿತಿ ಸದಸ್ಯರನ್ನು ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಯಿಂದ ತೆಗೆದುಹಾಕಲು ಸರ್ಕಾರಕ್ಕೆ ಅಧಿಕಾರವಿರುತ್ತದೆ. ಅಂತವರ ವಿರುದ್ಧ ಕರ್ನಾಟಕ ಸಂಘಗಳ ನೋಂದಣಿ ಅಧಿನಿಯಮ 1960 ರ ಕಲಂ 25 ರ ರೀತ್ಯಾ ವಿಚಾರಣೆ ನಡೆಸಿ ವರದಿಯ ಮೇಲೆ ಸರ್ಕಾರವು ಕ್ರಮಕೈಗೊಳ್ಳುತ್ತದೆ.</p>
-      </div>
-
-      <div class="rule-item">
-        <p><strong>24. ಆಡಳಿತಾಧಿಕಾರಿ ನೇಮಕ:</strong> ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ರದ್ದು ಮಾಡಿದ ಸಂದರ್ಭದಲ್ಲಿ ಹೊಸ ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ರಚನೆಯಾಗುವವರೆಗೆ ಸರ್ಕಾರಕ್ಕೆ ಆಡಳಿತಾಧಿಕಾರಿ ನೇಮಕ ಮಾಡಲು ಅಧಿಕಾರವಿರುತ್ತದೆ. ಕಾಲಕಾಲಕ್ಕೆ ಸರ್ಕಾರವು ಸದರಿ ಸಂಘಕ್ಕೆ ಸಂಬಂಧಿಸಿದಂತೆ ಯಾವುದೇ ನಿರ್ದೇಶನ ನೀಡುವ ಅಧಿಕಾರ ಹೊಂದಿರುತ್ತದೆ.</p>
-      </div>
-
-      <div class="avoid-break mt-6">
-        <p class="font-bold text-sm mb-2">ಇಲ್ಲಿ ಎಲ್ಲ ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರುಗಳು ಸಹಿಯನ್ನು ಮಾಡತಕ್ಕದ್ದು:</p>
-        <div class="table-scroll">
-          <table class="official-table sig-table" data-sig-table="4">
-            <thead>
-              <tr>
-                <th style="width: 10%;">ಕ್ರ.ಸಂ</th>
-                <th style="width: 36%;">ಹೆಸರು</th>
-                <th style="width: 30%;">ಪದನಾಮ</th>
-                <th style="width: 24%;">ಸಹಿ</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
+        <p><strong>14. ವಿಸರ್ಜನೆ ಮತ್ತು ಇತರೆ ನಿಯಮಗಳು:</strong> ಸಂಘದ ವಿಸರ್ಜನೆ ಅಥವಾ ವಿವಾದಗಳ ಸಂದರ್ಭದಲ್ಲಿ ಕರ್ನಾಟಕ ಸಂಘಗಳ ನೋಂದಣಿ ಕಾಯಿದೆ 1960 ಮತ್ತು ಚಾಲ್ತಿಯಲ್ಲಿರುವ ಸರ್ಕಾರದ ನಿಯಮಗಳು ಅನ್ವಯವಾಗುತ್ತವೆ. ಸಂಘದ ಯಾವುದೇ ನಿಧಿ ಅಥವಾ ಆಸ್ತಿಯನ್ನು ಸದಸ್ಯರಲ್ಲಿ ವೈಯಕ್ತಿಕ ಲಾಭಕ್ಕಾಗಿ ಹಂಚುವಂತಿಲ್ಲ.</p>
       </div>
     </section>
 
     <!-- ============================================================ -->
-    <!-- SECTION 5: ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ವಿವರಗಳು (Executive Committee Table) -->
+    <!-- SECTION 5: ಕೊನೆಯ ಪುಟ - ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ವಿವರ (Landscape Page) -->
     <!-- ============================================================ -->
-    <section class="doc-section page-break" id="section-committee">
+    <section class="doc-section landscape-section" id="section-committee">
       <div class="doc-heading-box">
-        <h2 class="text-xl sm:text-2xl font-bold">ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ವಿವರಗಳು</h2>
-        <p class="text-xs text-gray-600 mt-1 no-print">
-          💡 ಇಲ್ಲಿ ಹೆಸರು ಮತ್ತು ಪದನಾಮ ನಮೂದಿಸಿದರೆ ಮೇಲಿನ ಎಲ್ಲಾ 4 ಸಹಿ ಪಟ್ಟಿಗಳಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ತುಂಬುತ್ತದೆ. ಭಾವಚಿತ್ರ ಸೇರಿಸಲು ಬಾಕ್ಸ್ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ.
+        <p class="text-xs font-semibold text-gray-700">
+          ಸಂಘದ ಹೆಸರು: <span class="font-bold text-gray-900" data-text-sync="bjysName">ಭಾರತ್ ಜೋಡೊ ಯುವ ಸಂಘ</span> |
+          ಗ್ರಾಮ/ವಾರ್ಡ್: <span class="font-bold text-gray-900" data-text-sync="village">________</span> |
+          ತಾಲ್ಲೂಕು: <span class="font-bold text-gray-900" data-text-sync="taluk">________</span> |
+          ಜಿಲ್ಲೆ: <span class="font-bold text-gray-900" data-text-sync="district">ಬಾಗಲಕೋಟೆ</span>
         </p>
+        <h2 class="text-lg sm:text-xl font-bold mt-1">ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರ ವಿವರಗಳ ಪಟ್ಟಿ (Executive Committee Details)</h2>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <p class="font-bold text-xs sm:text-sm">ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಯ ಪದಾಧಿಕಾರಿಗಳು ಮತ್ತು ಸದಸ್ಯರುಗಳ ಪೂರ್ಣ ವಿವರ:</p>
+        <button type="button" id="addCommitteeRowBtn" class="no-print px-3 py-1 text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded cursor-pointer">
+          + ಹೊಸ ಸದಸ್ಯರನ್ನು ಸೇರಿಸಿ
+        </button>
       </div>
 
       <div class="table-scroll">
-        <table class="official-table" id="committeeDetailsTable" style="font-size: 0.78rem;">
+        <table class="official-table landscape-table" id="committeeTable">
           <thead>
             <tr>
-              <th style="width: 4%;">ಕ್ರ.ಸಂ</th>
-              <th style="width: 11%;">ಪದನಾಮ</th>
-              <th style="width: 18%;">ಹೆಸರು ಮತ್ತು ವಿಳಾಸ</th>
-              <th style="width: 8%;">ಲಿಂಗ<br/><span class="font-normal text-[10px]">(ಮಹಿಳೆ / ಗಂಡು / ಇತರೆ)</span></th>
-              <th style="width: 8%;">ಜಾತಿ<br/><span class="font-normal text-[10px]">(SC / ST / Gen / OBC / Minority)</span></th>
-              <th style="width: 9%;">ಉದ್ಯೋಗ</th>
-              <th style="width: 10%;">ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</th>
-              <th style="width: 11%;">ಆಧಾರ್ ಸಂಖ್ಯೆ</th>
-              <th style="width: 10%;">ಭಾವಚಿತ್ರ</th>
+              <th style="width: 5%;">ಕ್ರ.ಸಂ</th>
+              <th style="width: 17%;">ಸದಸ್ಯರ ಪೂರ್ಣ ಹೆಸರು</th>
+              <th style="width: 12%;">ಪದನಾಮ</th>
+              <th style="width: 7%;">ವಯಸ್ಸು</th>
+              <th style="width: 9%;">ಲಿಂಗ</th>
+              <th style="width: 15%;">ವೃತ್ತಿ / ಉದ್ಯೋಗ</th>
+              <th style="width: 20%;">ಪೂರ್ಣ ವಿಳಾಸ / ಮೊಬೈಲ್</th>
+              <th style="width: 8%;">ಭಾವಚಿತ್ರ</th>
               <th style="width: 11%;">ಸಹಿ</th>
             </tr>
           </thead>
-          <tbody></tbody>
+          <tbody id="committeeTableBody"></tbody>
         </table>
+      </div>
+
+      <div class="avoid-break mt-4 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 text-xs sm:text-sm">
+        <div>
+          <p><strong>ಸ್ಥಳ:</strong> <span data-text-sync="village">________</span>, <span data-text-sync="taluk">________</span></p>
+          <p><strong>ದಿನಾಂಕ:</strong> <span data-text-sync="meetingDate">________</span></p>
+        </div>
+        <div class="text-right">
+          <p class="font-bold">ಕಾರ್ಯದರ್ಶಿ / ಅಧ್ಯಕ್ಷರ ಸಹಿ</p>
+          <p class="text-xs text-gray-600">(<span data-text-sync="bjysName">ಭಾರತ್ ಜೋಡೊ ಯುವ ಸಂಘ</span>)</p>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Custom Confirm Modal for Clear Form -->
-  <div id="clearModal" class="modal-backdrop no-print">
-    <div class="bg-white rounded-xl max-w-sm w-full p-5 shadow-2xl border border-gray-200">
-      <h3 class="text-lg font-bold text-gray-900 mb-2">ಫಾರ್ಮ್ ಅಳಿಸುವುದೇ?</h3>
-      <p class="text-sm text-gray-600 mb-5">
-        ನೀವು ನಮೂದಿಸಿದ ಎಲ್ಲಾ ವಿವರಗಳು ಮತ್ತು ಉಳಿಸಿದ ಕರಡು (Draft) ಅಳಿಸಿಹೋಗುತ್ತದೆ. ಮುಂದುವರೆಯಲು ಖಚಿತವೇ?
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-2xl border border-gray-200">
+      <h3 id="confirmTitle" class="text-lg font-bold text-gray-900 mb-2">ಫಾರ್ಮ್ ಅಳಿಸುವುದನ್ನು ಖಚಿತಪಡಿಸಿ</h3>
+      <p class="text-sm text-gray-600 mb-6">
+        ನಮೂದಿಸಿದ ಎಲ್ಲಾ ವಿವರಗಳು, ಭಾವಚಿತ್ರಗಳು ಮತ್ತು ಉಳಿಸಿದ ಕರಡು (Draft) ಸಂಪೂರ್ಣವಾಗಿ ಅಳಿಸಿಹೋಗುತ್ತವೆ. ಮುಂದುವರಿಯಲು ಬಯಸುವಿರಾ?
       </p>
-      <div class="flex justify-end gap-2">
-        <button id="cancelClearBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-medium bg-gray-100 hover:bg-gray-200 text-gray-800 cursor-pointer">
-          ರದ್ದುಗೊಳಿಸಿ
+      <div class="flex justify-end gap-3">
+        <button id="cancelClearBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-medium bg-gray-200 hover:bg-gray-300 text-gray-800 cursor-pointer">
+          ರದ್ದುಮಾಡಿ
         </button>
         <button id="confirmClearBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-medium bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">
           ಹೌದು, ಅಳಿಸಿ
@@ -966,385 +967,316 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="no-print"></div>
-
   <script>
     (function () {
-      'use strict';
-
-      const STORAGE_KEY = 'bjys_byelaw_form_draft_v1';
-      const TOTAL_ROWS = 15;
-
-      // Default designations per official BJYS Bye-law specification
-      const DEFAULT_DESIGNATIONS = [
+      const STORAGE_KEY = 'bjys_byelaw_draft_v2';
+      const defaultDesignations = [
         'ಅಧ್ಯಕ್ಷರು',
         'ಉಪಾಧ್ಯಕ್ಷರು',
-        'ಖಜಾಂಚಿ',
         'ಕಾರ್ಯದರ್ಶಿ',
-        'ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರು',
-        'ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರು',
-        'ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರು',
-        'ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರು',
-        'ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರು',
-        'ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರು',
-        'ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರು',
-        'ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರು',
-        'ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರು',
+        'ಜಂಟಿ ಕಾರ್ಯದರ್ಶಿ',
+        'ಖಜಾಂಚಿ',
         'ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರು',
         'ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರು'
       ];
 
-      // Central state for clean synchronization
-      let formState = {
-        fields: {
-          village: '',
-          localBodyType: 'ಗ್ರಾಮ ಪಂಚಾಯಿತಿ',
-          taluk: '',
-          district: 'ಬಾಗಲಕೋಟೆ',
-          address: '',
-          meetingDate: '',
-          reference: ''
-        },
-        members: Array.from({ length: TOTAL_ROWS }, (_, i) => ({
-          name: '',
-          nameAndAddress: '',
-          designation: DEFAULT_DESIGNATIONS[i],
-          gender: '',
-          caste: '',
-          occupation: '',
-          mobile: '',
-          aadhaar: '',
-          photoDataUrl: ''
-        }))
-      };
+      let memberCount = 7;
 
-      // Toast helper (replaces alert)
-      let toastTimer = null;
       function showToast(message) {
         const toast = document.getElementById('toast');
         toast.textContent = message;
         toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
           toast.classList.remove('show');
         }, 2800);
       }
 
-      // Format serial number 01..15
-      function padSerial(index) {
-        return String(index + 1).padStart(2, '0');
+      function syncTextSpans() {
+        document.querySelectorAll('[data-text-sync]').forEach((span) => {
+          const key = span.getAttribute('data-text-sync');
+          const master = document.querySelector(`[data-sync="${key}"]`);
+          if (master && master.value && master.value.trim() !== '') {
+            span.textContent = master.value.trim();
+          } else {
+            span.textContent = '________';
+          }
+        });
       }
 
-      // Build all 4 signature tables dynamically
-      function buildSignatureTables() {
-        const tables = document.querySelectorAll('.sig-table tbody');
-        tables.forEach((tbody) => {
+      function syncFieldGroup(key, value, sourceEl) {
+        document.querySelectorAll(`[data-sync="${key}"]`).forEach((el) => {
+          if (el !== sourceEl && el.value !== value) {
+            el.value = value;
+          }
+        });
+        syncTextSpans();
+      }
+
+      function createSignatureRow(index, name = '', designation = '') {
+        const tr = document.createElement('tr');
+        const defaultDes = designation || defaultDesignations[index - 1] || 'ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರು';
+        tr.innerHTML = `
+          <td class="text-center font-semibold">${index}</td>
+          <td><input type="text" class="table-input sig-name" data-member-idx="${index}" value="${escapeHtml(name)}" placeholder="ಸದಸ್ಯರ ಹೆಸರು" /></td>
+          <td><input type="text" class="table-input sig-des" data-member-idx="${index}" value="${escapeHtml(defaultDes)}" placeholder="ಪದನಾಮ" /></td>
+          <td style="height: 36px;"></td>
+        `;
+        return tr;
+      }
+
+      function createCommitteeRow(index, data = {}) {
+        const tr = document.createElement('tr');
+        const defaultDes = data.designation || defaultDesignations[index - 1] || 'ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರು';
+        const photoHtml = data.photo
+          ? `<img src="${data.photo}" alt="ಭಾವಚಿತ್ರ ${index}" />`
+          : `<span class="photo-placeholder">ಫೋಟೋ<br/>ಆಯ್ಕೆ</span>`;
+
+        tr.innerHTML = `
+          <td class="text-center font-semibold">${index}</td>
+          <td><input type="text" class="table-input comm-name" data-member-idx="${index}" value="${escapeHtml(data.name || '')}" placeholder="ಪೂರ್ಣ ಹೆಸರು" /></td>
+          <td><input type="text" class="table-input comm-des" data-member-idx="${index}" value="${escapeHtml(defaultDes)}" placeholder="ಪದನಾಮ" /></td>
+          <td><input type="text" class="table-input text-center comm-age" value="${escapeHtml(data.age || '')}" placeholder="ವಯಸ್ಸು" /></td>
+          <td>
+            <select class="table-select comm-gender">
+              <option value="" ${!data.gender ? 'selected' : ''}>ಆಯ್ಕೆ</option>
+              <option value="ಪುರುಷ" ${data.gender === 'ಪುರುಷ' ? 'selected' : ''}>ಪುರುಷ</option>
+              <option value="ಮಹಿಳೆ" ${data.gender === 'ಮಹಿಳೆ' ? 'selected' : ''}>ಮಹಿಳೆ</option>
+              <option value="ಇತರೆ" ${data.gender === 'ಇತರೆ' ? 'selected' : ''}>ಇತರೆ</option>
+            </select>
+          </td>
+          <td><input type="text" class="table-input comm-occ" value="${escapeHtml(data.occupation || '')}" placeholder="ವೃತ್ತಿ / ಉದ್ಯೋಗ" /></td>
+          <td><textarea class="table-textarea comm-addr" placeholder="ವಿಳಾಸ ಮತ್ತು ಮೊಬೈಲ್">${escapeHtml(data.address || '')}</textarea></td>
+          <td class="text-center">
+            <label class="photo-box" title="ಭಾವಚಿತ್ರ ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ">
+              ${photoHtml}
+              <input type="file" accept="image/*" class="hidden comm-photo-input" />
+            </label>
+          </td>
+          <td style="height: 44px;"></td>
+        `;
+
+        const fileInput = tr.querySelector('.comm-photo-input');
+        const photoBox = tr.querySelector('.photo-box');
+        fileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            photoBox.innerHTML = `<img src="${ev.target.result}" alt="ಭಾವಚಿತ್ರ ${index}" /><input type="file" accept="image/*" class="hidden comm-photo-input" />`;
+            photoBox.dataset.photoData = ev.target.result;
+            photoBox.querySelector('.comm-photo-input').addEventListener('change', fileInput.onchange);
+          };
+          reader.readAsDataURL(file);
+        });
+
+        if (data.photo) {
+          photoBox.dataset.photoData = data.photo;
+        }
+
+        return tr;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function renderTables(count, savedMembers = []) {
+        memberCount = Math.max(7, count);
+        document.querySelectorAll('.sig-table tbody').forEach((tbody) => {
           tbody.innerHTML = '';
-          const tableId = tbody.parentElement.getAttribute('data-sig-table');
-          for (let i = 0; i < TOTAL_ROWS; i++) {
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-              <td class="text-center font-semibold">${padSerial(i)}</td>
-              <td>
-                <input type="text"
-                  class="table-input"
-                  data-member-index="${i}"
-                  data-member-field="name"
-                  placeholder="${tableId === '1' ? 'ಸದಸ್ಯರ ಹೆಸರು' : ''}" />
-              </td>
-              <td>
-                <input type="text"
-                  class="table-input"
-                  data-member-index="${i}"
-                  data-member-field="designation" />
-              </td>
-              <td style="height: 30px;"></td>
-            `;
-            tbody.appendChild(tr);
-          }
         });
-      }
+        const commBody = document.getElementById('committeeTableBody');
+        commBody.innerHTML = '';
 
-      // Build final Executive Committee Details 15-row table
-      function buildCommitteeTable() {
-        const tbody = document.querySelector('#committeeDetailsTable tbody');
-        tbody.innerHTML = '';
-        for (let i = 0; i < TOTAL_ROWS; i++) {
-          const tr = document.createElement('tr');
-          tr.innerHTML = `
-            <td class="text-center font-semibold">${padSerial(i)}</td>
-            <td>
-              <input type="text"
-                class="table-input font-medium"
-                data-member-index="${i}"
-                data-member-field="designation" />
-            </td>
-            <td>
-              <textarea
-                class="table-textarea"
-                data-member-index="${i}"
-                data-member-field="nameAndAddress"
-                placeholder="ಹೆಸರು ಮತ್ತು ವಿಳಾಸ"></textarea>
-            </td>
-            <td>
-              <select class="table-select" data-member-index="${i}" data-member-field="gender">
-                <option value="">ಆಯ್ಕೆ</option>
-                <option value="ಮಹಿಳೆ">ಮಹಿಳೆ</option>
-                <option value="ಗಂಡು">ಗಂಡು</option>
-                <option value="ಇತರೆ">ಇತರೆ</option>
-              </select>
-            </td>
-            <td>
-              <select class="table-select" data-member-index="${i}" data-member-field="caste">
-                <option value="">ಆಯ್ಕೆ</option>
-                <option value="SC">SC</option>
-                <option value="ST">ST</option>
-                <option value="Gen">Gen</option>
-                <option value="OBC">OBC</option>
-                <option value="Minority">Minority</option>
-              </select>
-            </td>
-            <td>
-              <input type="text" class="table-input" data-member-index="${i}" data-member-field="occupation" placeholder="ಉದ್ಯೋಗ" />
-            </td>
-            <td>
-              <input type="tel" class="table-input" data-member-index="${i}" data-member-field="mobile" maxlength="10" placeholder="ಮೊಬೈಲ್" />
-            </td>
-            <td>
-              <input type="text" class="table-input" data-member-index="${i}" data-member-field="aadhaar" maxlength="14" placeholder="ಆಧಾರ್ ಸಂಖ್ಯೆ" />
-            </td>
-            <td class="text-center">
-              <div class="photo-box" data-photo-index="${i}" title="ಭಾವಚಿತ್ರ ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ">
-                <span class="photo-placeholder">ಫೋಟೋ<br/>ಸೇರಿಸಿ</span>
-                <img src="" alt="ಭಾವಚಿತ್ರ" style="display: none;" />
-              </div>
-              <input type="file" accept="image/*" class="hidden" id="photo-input-${i}" data-photo-input="${i}" />
-            </td>
-            <td style="height: 86px;"></td>
-          `;
-          tbody.appendChild(tr);
-        }
-      }
-
-      // Sync common fields across all elements with matching data-sync attribute
-      function applyFieldsToDOM() {
-        Object.keys(formState.fields).forEach((key) => {
-          const val = formState.fields[key] ?? '';
-          document.querySelectorAll(`[data-sync="${key}"]`).forEach((el) => {
-            if (el.value !== val) {
-              el.value = val;
-            }
+        for (let i = 1; i <= memberCount; i++) {
+          const m = savedMembers[i - 1] || {};
+          document.querySelectorAll('.sig-table tbody').forEach((tbody) => {
+            tbody.appendChild(createSignatureRow(i, m.name || '', m.designation || ''));
           });
-        });
-      }
-
-      // Sync member data across all 4 signature tables and the main committee table
-      function applyMembersToDOM() {
-        for (let i = 0; i < TOTAL_ROWS; i++) {
-          const m = formState.members[i];
-          document.querySelectorAll(`[data-member-index="${i}"]`).forEach((el) => {
-            const field = el.getAttribute('data-member-field');
-            const val = m[field] ?? '';
-            if (el.value !== val) {
-              el.value = val;
-            }
-          });
-
-          // Apply photo preview
-          const box = document.querySelector(`[data-photo-index="${i}"]`);
-          if (box) {
-            const img = box.querySelector('img');
-            const placeholder = box.querySelector('.photo-placeholder');
-            if (m.photoDataUrl) {
-              img.src = m.photoDataUrl;
-              img.style.display = 'block';
-              placeholder.style.display = 'none';
-            } else {
-              img.src = '';
-              img.style.display = 'none';
-              placeholder.style.display = 'block';
-            }
-          }
+          commBody.appendChild(createCommitteeRow(i, m));
         }
+
+        bindMemberCrossSync();
       }
 
-      // Attach listeners for auto-syncing inputs
-      function bindEvents() {
-        // Common synced fields
-        document.body.addEventListener('input', (e) => {
-          const syncKey = e.target.getAttribute('data-sync');
-          if (syncKey) {
-            formState.fields[syncKey] = e.target.value;
-            document.querySelectorAll(`[data-sync="${syncKey}"]`).forEach((el) => {
-              if (el !== e.target) el.value = e.target.value;
-            });
-            return;
-          }
-
-          // Member fields sync
-          const memberIdx = e.target.getAttribute('data-member-index');
-          const memberField = e.target.getAttribute('data-member-field');
-          if (memberIdx !== null && memberField) {
-            const idx = parseInt(memberIdx, 10);
+      function bindMemberCrossSync() {
+        document.querySelectorAll('.sig-name').forEach((input) => {
+          input.addEventListener('input', (e) => {
+            const idx = e.target.getAttribute('data-member-idx');
             const val = e.target.value;
-            formState.members[idx][memberField] = val;
-
-            // If user edits "nameAndAddress", auto-sync the first line (name) to signature tables
-            if (memberField === 'nameAndAddress') {
-              const firstLine = val.split('\n')[0].split(',')[0].trim();
-              formState.members[idx].name = firstLine;
-              document.querySelectorAll(`[data-member-index="${idx}"][data-member-field="name"]`).forEach((el) => {
-                el.value = firstLine;
-              });
-            } else {
-              // Sync matching fields across all tables
-              document.querySelectorAll(`[data-member-index="${idx}"][data-member-field="${memberField}"]`).forEach((el) => {
-                if (el !== e.target) el.value = val;
-              });
-            }
-          }
-        });
-
-        // Also handle select changes for syncing
-        document.body.addEventListener('change', (e) => {
-          const syncKey = e.target.getAttribute('data-sync');
-          if (syncKey) {
-            formState.fields[syncKey] = e.target.value;
-            document.querySelectorAll(`[data-sync="${syncKey}"]`).forEach((el) => {
-              if (el !== e.target) el.value = e.target.value;
+            document.querySelectorAll(`.sig-name[data-member-idx="${idx}"], .comm-name[data-member-idx="${idx}"]`).forEach((el) => {
+              if (el !== e.target) el.value = val;
             });
-            return;
-          }
-
-          const memberIdx = e.target.getAttribute('data-member-index');
-          const memberField = e.target.getAttribute('data-member-field');
-          if (memberIdx !== null && memberField) {
-            const idx = parseInt(memberIdx, 10);
-            formState.members[idx][memberField] = e.target.value;
-            return;
-          }
-
-          // Photo upload input
-          const photoInputIdx = e.target.getAttribute('data-photo-input');
-          if (photoInputIdx !== null && e.target.files && e.target.files[0]) {
-            const idx = parseInt(photoInputIdx, 10);
-            const file = e.target.files[0];
-            if (!file.type.startsWith('image/')) {
-              showToast('ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ ಚಿತ್ರ (Image) ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ.');
-              return;
-            }
-            const reader = new FileReader();
-            reader.onload = function (ev) {
-              formState.members[idx].photoDataUrl = ev.target.result;
-              applyMembersToDOM();
-              showToast(`ಸದಸ್ಯ ${padSerial(idx)} ಭಾವಚಿತ್ರ ಅಪ್‌ಲೋಡ್ ಆಗಿದೆ.`);
-            };
-            reader.readAsDataURL(file);
-          }
+          });
         });
 
-        // Click photo box to trigger file input
-        document.body.addEventListener('click', (e) => {
-          const box = e.target.closest('.photo-box');
-          if (box) {
-            const idx = box.getAttribute('data-photo-index');
-            const input = document.getElementById(`photo-input-${idx}`);
-            if (input) input.click();
-          }
+        document.querySelectorAll('.comm-name').forEach((input) => {
+          input.addEventListener('input', (e) => {
+            const idx = e.target.getAttribute('data-member-idx');
+            const val = e.target.value;
+            document.querySelectorAll(`.sig-name[data-member-idx="${idx}"], .comm-name[data-member-idx="${idx}"]`).forEach((el) => {
+              if (el !== e.target) el.value = val;
+            });
+          });
         });
 
-        // Control bar buttons
-        document.getElementById('toggleQuickFillBtn').addEventListener('click', () => {
-          const panel = document.getElementById('quickFillPanel');
-          panel.classList.toggle('hidden');
+        document.querySelectorAll('.sig-des').forEach((input) => {
+          input.addEventListener('input', (e) => {
+            const idx = e.target.getAttribute('data-member-idx');
+            const val = e.target.value;
+            document.querySelectorAll(`.sig-des[data-member-idx="${idx}"], .comm-des[data-member-idx="${idx}"]`).forEach((el) => {
+              if (el !== e.target) el.value = val;
+            });
+          });
         });
 
-        document.getElementById('saveDraftBtn').addEventListener('click', saveDraft);
-        document.getElementById('printBtn').addEventListener('click', () => window.print());
-
-        // Clear modal flow
-        const clearModal = document.getElementById('clearModal');
-        document.getElementById('clearFormBtn').addEventListener('click', () => {
-          clearModal.classList.add('show');
-        });
-        document.getElementById('cancelClearBtn').addEventListener('click', () => {
-          clearModal.classList.remove('show');
-        });
-        document.getElementById('confirmClearBtn').addEventListener('click', () => {
-          clearForm();
-          clearModal.classList.remove('show');
+        document.querySelectorAll('.comm-des').forEach((input) => {
+          input.addEventListener('input', (e) => {
+            const idx = e.target.getAttribute('data-member-idx');
+            const val = e.target.value;
+            document.querySelectorAll(`.sig-des[data-member-idx="${idx}"], .comm-des[data-member-idx="${idx}"]`).forEach((el) => {
+              if (el !== e.target) el.value = val;
+            });
+          });
         });
       }
 
-      // Save to localStorage
+      function addMemberRow() {
+        const nextIdx = memberCount + 1;
+        memberCount = nextIdx;
+        document.querySelectorAll('.sig-table tbody').forEach((tbody) => {
+          tbody.appendChild(createSignatureRow(nextIdx));
+        });
+        document.getElementById('committeeTableBody').appendChild(createCommitteeRow(nextIdx));
+        bindMemberCrossSync();
+        showToast(`ಸದಸ್ಯ ಸಂಖ್ಯೆ ${nextIdx} ಸೇರಿಸಲಾಗಿದೆ.`);
+      }
+
+      function collectFormData() {
+        const synced = {};
+        ['bjysName', 'village', 'localBodyType', 'taluk', 'district', 'address', 'meetingDate', 'reference'].forEach((key) => {
+          const el = document.querySelector(`[data-sync="${key}"]`);
+          synced[key] = el ? el.value : '';
+        });
+
+        const members = [];
+        const commRows = document.querySelectorAll('#committeeTableBody tr');
+        commRows.forEach((tr, idx) => {
+          const photoBox = tr.querySelector('.photo-box');
+          members.push({
+            name: tr.querySelector('.comm-name')?.value || '',
+            designation: tr.querySelector('.comm-des')?.value || '',
+            age: tr.querySelector('.comm-age')?.value || '',
+            gender: tr.querySelector('.comm-gender')?.value || '',
+            occupation: tr.querySelector('.comm-occ')?.value || '',
+            address: tr.querySelector('.comm-addr')?.value || '',
+            photo: photoBox?.dataset?.photoData || ''
+          });
+        });
+
+        return {
+          synced,
+          memberCount,
+          members
+        };
+      }
+
       function saveDraft() {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(formState));
-          showToast('ಕರಡು ಯಶಸ್ವಿಯಾಗಿ ಉಳಿಸಲಾಗಿದೆ (Draft Saved)!');
+          const payload = collectFormData();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          showToast('ಕರಡು (Draft) ಯಶಸ್ವಿಯಾಗಿ ಉಳಿಸಲಾಗಿದೆ!');
         } catch (err) {
-          showToast('ಉಳಿಸುವಲ್ಲಿ ದೋಷ: ಫೋಟೋ ಗಾತ್ರ ದೊಡ್ಡದಿರಬಹುದು.');
+          showToast('ಕರಡು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ (ಫೋಟೋ ಗಾತ್ರ ದೊಡ್ಡದಿರಬಹುದು).');
         }
       }
 
-      // Load from localStorage
       function loadDraft() {
         try {
-          const saved = localStorage.getItem(STORAGE_KEY);
-          if (saved) {
-            const parsed = JSON.parse(saved);
-            if (parsed.fields) {
-              formState.fields = { ...formState.fields, ...parsed.fields };
-            }
-            if (Array.isArray(parsed.members) && parsed.members.length === TOTAL_ROWS) {
-              formState.members = parsed.members;
-            }
-            showToast('ಹಿಂದಿನ ಕರಡು (Saved Draft) ಲೋಡ್ ಮಾಡಲಾಗಿದೆ.');
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            renderTables(7);
+            syncTextSpans();
+            return;
           }
+          const data = JSON.parse(raw);
+          if (data.synced) {
+            Object.entries(data.synced).forEach(([key, val]) => {
+              syncFieldGroup(key, val, null);
+            });
+          }
+          renderTables(data.memberCount || 7, data.members || []);
+          syncTextSpans();
+          showToast('ಉಳಿಸಿದ ಕರಡು ಲೋಡ್ ಮಾಡಲಾಗಿದೆ.');
         } catch (err) {
-          console.warn('Could not load saved draft:', err);
+          renderTables(7);
+          syncTextSpans();
         }
       }
 
-      // Reset form state and clear localStorage
       function clearForm() {
         localStorage.removeItem(STORAGE_KEY);
-        formState = {
-          fields: {
-            village: '',
-            localBodyType: 'ಗ್ರಾಮ ಪಂಚಾಯಿತಿ',
-            taluk: '',
-            district: 'ಬಾಗಲಕೋಟೆ',
-            address: '',
-            meetingDate: '',
-            reference: ''
-          },
-          members: Array.from({ length: TOTAL_ROWS }, (_, i) => ({
-            name: '',
-            nameAndAddress: '',
-            designation: DEFAULT_DESIGNATIONS[i],
-            gender: '',
-            caste: '',
-            occupation: '',
-            mobile: '',
-            aadhaar: '',
-            photoDataUrl: ''
-          }))
-        };
-        applyFieldsToDOM();
-        applyMembersToDOM();
-        showToast('ಫಾರ್ಮ್ ಅನ್ನು ಸಂಪೂರ್ಣವಾಗಿ ತೆರವುಗೊಳಿಸಲಾಗಿದೆ.');
+        document.querySelectorAll('[data-sync]').forEach((el) => {
+          const key = el.getAttribute('data-sync');
+          if (key === 'bjysName') {
+            el.value = 'ಭಾರತ್ ಜೋಡೊ ಯುವ ಸಂಘ';
+          } else if (key === 'district') {
+            el.value = 'ಬಾಗಲಕೋಟೆ';
+          } else if (key === 'localBodyType') {
+            el.value = 'ಗ್ರಾಮ ಪಂಚಾಯಿತಿ';
+          } else {
+            el.value = '';
+          }
+        });
+        renderTables(7, []);
+        syncTextSpans();
+        showToast('ಫಾರ್ಮ್ ಸಂಪೂರ್ಣವಾಗಿ ಅಳಿಸಲಾಗಿದೆ.');
       }
 
-      // Initialize application on DOM ready
-      window.addEventListener('DOMContentLoaded', () => {
-        buildSignatureTables();
-        buildCommitteeTable();
-        loadDraft();
-        applyFieldsToDOM();
-        applyMembersToDOM();
-        bindEvents();
+      // Event Listeners
+      document.querySelectorAll('[data-sync]').forEach((el) => {
+        const eventType = el.tagName === 'SELECT' || el.type === 'date' ? 'change' : 'input';
+        el.addEventListener(eventType, (e) => {
+          syncFieldGroup(el.getAttribute('data-sync'), e.target.value, e.target);
+        });
       });
+
+      document.getElementById('toggleQuickFillBtn').addEventListener('click', () => {
+        const panel = document.getElementById('quickFillPanel');
+        panel.classList.toggle('hidden');
+      });
+
+      document.getElementById('saveDraftBtn').addEventListener('click', saveDraft);
+
+      const modal = document.getElementById('confirmModal');
+      document.getElementById('clearFormBtn').addEventListener('click', () => {
+        modal.classList.add('show');
+      });
+      document.getElementById('cancelClearBtn').addEventListener('click', () => {
+        modal.classList.remove('show');
+      });
+      document.getElementById('confirmClearBtn').addEventListener('click', () => {
+        modal.classList.remove('show');
+        clearForm();
+      });
+
+      document.getElementById('printBtn').addEventListener('click', () => {
+        window.print();
+      });
+
+      document.querySelectorAll('[data-add-member]').forEach((btn) => {
+        btn.addEventListener('click', addMemberRow);
+      });
+      document.getElementById('addCommitteeRowBtn').addEventListener('click', addMemberRow);
+
+      // Initialize
+      loadDraft();
     })();
   </script>
 </body>
