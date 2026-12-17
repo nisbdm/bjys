@@ -846,9 +846,14 @@
 
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3 no-print">
         <span class="text-xs text-gray-600">ಇಲ್ಲಿ ನಮೂದಿಸಿದ ಸದಸ್ಯರ ಹೆಸರು ಮತ್ತು ಪದನಾಮ ಎಲ್ಲಾ ಸಹಿ ಕೋಷ್ಟಕಗಳಲ್ಲಿ ತಕ್ಷಣವೇ auto sync ಆಗುತ್ತದೆ.</span>
-        <button id="addEcRowBtn" type="button" class="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer">
-          + ಸದಸ್ಯರ ಸಾಲನ್ನು ಸೇರಿಸಿ
-        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="importMembersToEcBtn" type="button" class="px-3 py-1.5 rounded bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold cursor-pointer">
+            📥 ನೋಂದಣಿ ವಹಿಯಿಂದ 15 ಹೆಸರು ಆಮದು ಮಾಡಿ
+          </button>
+          <button id="addEcRowBtn" type="button" class="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer">
+            + ಸದಸ್ಯರ ಸಾಲನ್ನು ಸೇರಿಸಿ
+          </button>
+        </div>
       </div>
 
       <div class="table-scroll">
@@ -939,7 +944,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'bjys_bylaw_draft_v6';
+      const STORAGE_KEY = 'bjys_bylaw_draft_v7';
       const DEFAULT_SOCIETY_NAME = 'KAKANUR-GP, BADAMI, BAGALKOTE - BHARATH JODO YUVA SANGHA';
       const DEFAULT_EC_COUNT = 15;
       const DEFAULT_MEMBER_COUNT = 25;
@@ -1048,6 +1053,43 @@
               sigRoleInput.value = ecRoleVal;
             }
           });
+        }
+      }
+
+      function importFromMemberRegisterToEC() {
+        const ecBody = document.getElementById('ecTableBody');
+        while (ecBody.children.length < DEFAULT_EC_COUNT) {
+          ecBody.appendChild(createECRow(ecBody.children.length + 1));
+        }
+
+        const memRows = Array.from(document.querySelectorAll('#memberTableBody tr'));
+        const ecRows = Array.from(document.querySelectorAll('#ecTableBody tr')).slice(0, DEFAULT_EC_COUNT);
+        let importedCount = 0;
+
+        ecRows.forEach((ecRow, idx) => {
+          const memRow = memRows[idx];
+          const memName = memRow?.querySelector('.mem-name')?.value.trim() || '';
+          const memAddr = memRow?.querySelector('.mem-addr')?.value.trim() || '';
+          const memOcc = memRow?.querySelector('.mem-occ')?.value.trim() || '';
+
+          if (memName) {
+            const ecNameAddrEl = ecRow.querySelector('.ec-name-addr');
+            if (ecNameAddrEl) {
+              ecNameAddrEl.value = memAddr ? `${memName}, ${memAddr}` : memName;
+              importedCount++;
+            }
+            const ecOccEl = ecRow.querySelector('.ec-occ');
+            if (ecOccEl && memOcc && !ecOccEl.value.trim()) {
+              ecOccEl.value = memOcc;
+            }
+          }
+        });
+
+        syncAllMemberNames();
+        if (importedCount > 0) {
+          showToast(`📥 ನೋಂದಣಿ ವಹಿಯಿಂದ ${importedCount} ಸದಸ್ಯರ ಹೆಸರುಗಳು EC 15 ಸಾಲಿಗೆ ಆಮದು ಆಗಿವೆ!`);
+        } else {
+          showToast('⚠️ ಸದಸ್ಯರ ನೋಂದಣಿ ವಹಿಯಲ್ಲಿ ಮೊದಲು ಸದಸ್ಯರ ಹೆಸರುಗಳನ್ನು ನಮೂದಿಸಿ.');
         }
       }
 
@@ -1284,6 +1326,8 @@
         };
         reader.readAsDataURL(file);
       });
+
+      document.getElementById('importMembersToEcBtn').addEventListener('click', importFromMemberRegisterToEC);
 
       document.getElementById('addEcRowBtn').addEventListener('click', () => {
         const ecBody = document.getElementById('ecTableBody');
