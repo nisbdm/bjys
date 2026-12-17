@@ -148,8 +148,8 @@
 
     /* Photo upload preview cell */
     .photo-box {
-      width: 68px;
-      height: 82px;
+      width: 60px;
+      height: 72px;
       margin: 0 auto;
       border: 1px dashed #6b7280;
       display: flex;
@@ -258,6 +258,10 @@
       padding-top: 1.5rem;
     }
 
+    .table-scroll {
+      overflow-x: auto;
+    }
+
     @media (max-width: 768px) {
       .document-container {
         margin: 0.75rem;
@@ -266,9 +270,6 @@
       }
       .inline-input.wide {
         min-width: 140px;
-      }
-      .table-scroll {
-        overflow-x: auto;
       }
     }
 
@@ -281,7 +282,7 @@
 
       @page landscape {
         size: A4 landscape;
-        margin: 10mm 12mm;
+        margin: 10mm 10mm;
       }
 
       body {
@@ -320,14 +321,19 @@
       .landscape-section .official-table {
         width: 100% !important;
         table-layout: fixed;
-        font-size: 9pt;
+        font-size: 8.5pt;
       }
 
       .landscape-section .official-table th,
       .landscape-section .official-table td {
         word-wrap: break-word;
         overflow-wrap: break-word;
-        padding: 5px 6px;
+        padding: 4px 5px;
+      }
+
+      .landscape-section .photo-box {
+        width: 48px;
+        height: 58px;
       }
 
       .inline-input {
@@ -521,7 +527,7 @@
             <thead>
               <tr>
                 <th style="width: 10%;">ಕ್ರ.ಸಂ</th>
-                <th style="width: 36%;">ಹೆಸರು</th>
+                <th style="width: 36%;">ಹೆಸರು ಮತ್ತು ವಿಳಾಸ</th>
                 <th style="width: 30%;">ಪದನಾಮ</th>
                 <th style="width: 24%;">ಸಹಿ</th>
               </tr>
@@ -590,7 +596,7 @@
             <thead>
               <tr>
                 <th style="width: 10%;">ಕ್ರ.ಸಂ</th>
-                <th style="width: 36%;">ಹೆಸರು</th>
+                <th style="width: 36%;">ಹೆಸರು ಮತ್ತು ವಿಳಾಸ</th>
                 <th style="width: 30%;">ಪದನಾಮ</th>
                 <th style="width: 24%;">ಸಹಿ</th>
               </tr>
@@ -695,7 +701,7 @@
             <thead>
               <tr>
                 <th style="width: 10%;">ಕ್ರ.ಸಂ</th>
-                <th style="width: 36%;">ಹೆಸರು</th>
+                <th style="width: 36%;">ಹೆಸರು ಮತ್ತು ವಿಳಾಸ</th>
                 <th style="width: 30%;">ಪದನಾಮ</th>
                 <th style="width: 24%;">ಸಹಿ</th>
               </tr>
@@ -804,7 +810,7 @@
             <thead>
               <tr>
                 <th style="width: 10%;">ಕ್ರ.ಸಂ</th>
-                <th style="width: 36%;">ಹೆಸರು</th>
+                <th style="width: 36%;">ಹೆಸರು ಮತ್ತು ವಿಳಾಸ</th>
                 <th style="width: 30%;">ಪದನಾಮ</th>
                 <th style="width: 24%;">ಸಹಿ</th>
               </tr>
@@ -816,9 +822,6 @@
     </section>
 
     <!-- ============================================================ -->
-    <!-- SECTION 5: ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರ ವಿವರ (Landscape Page)     -->
-    <!-- ============================================================ -->
-   <!-- ============================================================ -->
     <!-- SECTION 5: ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರ ವಿವರ (Landscape 15 Members) -->
     <!-- ============================================================ -->
     <section class="doc-section page-break landscape-section" id="section-ec">
@@ -856,10 +859,11 @@
         </table>
       </div>
     </section>
+
     <!-- ============================================================ -->
     <!-- SECTION 6: ಸದಸ್ಯರ ನೋಂದಣಿ ವಹಿ (Member Register)                 -->
     <!-- ============================================================ -->
-    <section class="doc-section page-break landscape-section" id="section-members">
+    <section class="doc-section page-break" id="section-members">
       <div class="doc-heading-box">
         <h2 class="text-xl sm:text-2xl font-bold">ಸದಸ್ಯರ ನೋಂದಣಿ ವಹಿ</h2>
         <p class="text-xs sm:text-sm font-bold text-slate-800 mt-1">
@@ -899,7 +903,7 @@
 
   </main>
 
-  <!-- Hidden File Input for Member/EC Photos -->
+  <!-- Hidden File Input for EC Photos -->
   <input type="file" id="photoFileInput" accept="image/*" class="hidden" />
 
   <!-- Custom Confirm Modal -->
@@ -923,9 +927,9 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'bjys_bylaw_draft_v2';
+      const STORAGE_KEY = 'bjys_bylaw_draft_v3';
       const DEFAULT_SOCIETY_NAME = 'KAKANUR-GP, BADAMI, BAGALKOTE - BHARATH JODO YUVA SANGHA';
-      const DEFAULT_EC_COUNT = 9;
+      const DEFAULT_EC_COUNT = 15;
       const DEFAULT_MEMBER_COUNT = 25;
 
       const designees = [
@@ -934,8 +938,7 @@
         'ಕಾರ್ಯದರ್ಶಿ',
         'ಜಂಟಿ ಕಾರ್ಯದರ್ಶಿ',
         'ಖಜಾಂಚಿ',
-        'ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರು',
-        'ಸದಸ್ಯರು'
+        'ಕಾರ್ಯಕಾರಿ ಸಮಿತಿ ಸದಸ್ಯರು'
       ];
 
       let activePhotoBox = null;
@@ -980,7 +983,7 @@
           const defaultRole = designees[Math.min(i - 1, designees.length - 1)];
           tr.innerHTML = `
             <td class="text-center font-medium">${i}</td>
-            <td><input type="text" class="table-input sig-name" data-row="${i}" placeholder="ಸದಸ್ಯರ ಹೆಸರು" /></td>
+            <td><input type="text" class="table-input sig-name" data-row="${i}" placeholder="ಸದಸ್ಯರ ಹೆಸರು ಮತ್ತು ವಿಳಾಸ" /></td>
             <td><input type="text" class="table-input sig-role" data-row="${i}" value="${defaultRole}" /></td>
             <td></td>
           `;
@@ -992,7 +995,7 @@
         const ecRows = document.querySelectorAll('#ecTableBody tr');
         const sigTables = document.querySelectorAll('.sig-table');
         ecRows.forEach((row, idx) => {
-          const nameVal = row.querySelector('.ec-name')?.value || '';
+          const nameAddrVal = row.querySelector('.ec-name-addr')?.value || '';
           const roleVal = row.querySelector('.ec-role')?.value || '';
           sigTables.forEach((table) => {
             const targetRow = table.querySelector(`tbody tr:nth-child(${idx + 1})`);
@@ -1000,7 +1003,7 @@
               const nameInput = targetRow.querySelector('.sig-name');
               const roleInput = targetRow.querySelector('.sig-role');
               if (nameInput && document.activeElement !== nameInput) {
-                nameInput.value = nameVal;
+                nameInput.value = nameAddrVal;
               }
               if (roleInput && roleVal && document.activeElement !== roleInput) {
                 roleInput.value = roleVal;
@@ -1010,7 +1013,57 @@
         });
       }
 
-      
+      function createECRow(index, data = {}) {
+        const tr = document.createElement('tr');
+        const defaultRole = data.role || designees[Math.min(index - 1, designees.length - 1)];
+        const imgHtml = data.photo
+          ? `<img src="${data.photo}" alt="ಭಾವಚಿತ್ರ ${index}" />`
+          : `<span class="photo-placeholder">ಫೋಟೋ<br/>ಹಾಕಿ</span>`;
+
+        tr.innerHTML = `
+          <td class="text-center font-semibold ec-sl">${index}</td>
+          <td><input type="text" class="table-input ec-role" value="${defaultRole}" placeholder="ಪದನಾಮ" /></td>
+          <td><textarea class="table-textarea ec-name-addr" placeholder="ಹೆಸರು ಮತ್ತು ವಿಳಾಸ">${data.nameAddr || ''}</textarea></td>
+          <td>
+            <select class="table-input ec-gender">
+              <option value="">ಆಯ್ಕೆ</option>
+              <option value="ಗಂಡು" ${data.gender === 'ಗಂಡು' ? 'selected' : ''}>ಗಂಡು</option>
+              <option value="ಮಹಿಳೆ" ${data.gender === 'ಮಹಿಳೆ' ? 'selected' : ''}>ಮಹಿಳೆ</option>
+              <option value="ಇತರೆ" ${data.gender === 'ಇತರೆ' ? 'selected' : ''}>ಇತರೆ</option>
+            </select>
+          </td>
+          <td>
+            <select class="table-input ec-caste">
+              <option value="">ಆಯ್ಕೆ</option>
+              <option value="SC" ${data.caste === 'SC' ? 'selected' : ''}>SC</option>
+              <option value="ST" ${data.caste === 'ST' ? 'selected' : ''}>ST</option>
+              <option value="Gen" ${data.caste === 'Gen' ? 'selected' : ''}>Gen</option>
+              <option value="OBC" ${data.caste === 'OBC' ? 'selected' : ''}>OBC</option>
+              <option value="Minority" ${data.caste === 'Minority' ? 'selected' : ''}>Minority</option>
+            </select>
+          </td>
+          <td><input type="text" class="table-input ec-occ" value="${data.occ || ''}" placeholder="ಉದ್ಯೋಗ" /></td>
+          <td><input type="text" class="table-input ec-mobile" value="${data.mobile || ''}" placeholder="ಮೊಬೈಲ್ ಸಂಖ್ಯೆ" /></td>
+          <td><input type="text" class="table-input ec-aadhaar" value="${data.aadhaar || ''}" placeholder="ಆಧಾರ್ ಸಂಖ್ಯೆ" /></td>
+          <td class="text-center">
+            <div class="photo-box" title="ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ" data-photo-data="${data.photo || ''}">
+              ${imgHtml}
+            </div>
+          </td>
+          <td></td>
+        `;
+
+        const box = tr.querySelector('.photo-box');
+        box.addEventListener('click', () => {
+          activePhotoBox = box;
+          document.getElementById('photoFileInput').value = '';
+          document.getElementById('photoFileInput').click();
+        });
+
+        tr.querySelector('.ec-name-addr').addEventListener('input', syncSignaturesFromEC);
+        tr.querySelector('.ec-role').addEventListener('input', syncSignaturesFromEC);
+
+        return tr;
       }
 
       function createMemberRow(index, data = {}) {
@@ -1070,12 +1123,14 @@
         document.querySelectorAll('#ecTableBody tr').forEach((row) => {
           const box = row.querySelector('.photo-box');
           ecMembers.push({
-            photo: box?.getAttribute('data-photo-data') || '',
-            name: row.querySelector('.ec-name')?.value || '',
             role: row.querySelector('.ec-role')?.value || '',
-            age: row.querySelector('.ec-age')?.value || '',
+            nameAddr: row.querySelector('.ec-name-addr')?.value || '',
+            gender: row.querySelector('.ec-gender')?.value || '',
+            caste: row.querySelector('.ec-caste')?.value || '',
             occ: row.querySelector('.ec-occ')?.value || '',
-            addr: row.querySelector('.ec-addr')?.value || ''
+            mobile: row.querySelector('.ec-mobile')?.value || '',
+            aadhaar: row.querySelector('.ec-aadhaar')?.value || '',
+            photo: box?.getAttribute('data-photo-data') || ''
           });
         });
 
