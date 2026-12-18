@@ -14,15 +14,14 @@
   <style>
     :root {
       --primary: #1e3a8a;
-      --primary-light: #eff6ff;
-      --accent: #d97706;
+      --accent: #b45309;
       --border-color: #1e3a8a;
       --kannada-font: 'Baloo Tamma 2', sans-serif;
     }
 
     body {
       font-family: 'Baloo Tamma 2', sans-serif;
-      background-color: #e5e7eb;
+      background-color: #f3f4f6;
       color: #111827;
       margin: 0;
       padding: 0;
@@ -34,10 +33,10 @@
       max-width: 210mm;
       margin: 1.5rem auto 3rem auto;
       background: #ffffff;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
       border-radius: 8px;
       padding: 16mm 14mm;
-      border-top: 6px solid #1e3a8a;
+      border-top: 4px solid #1e3a8a;
     }
 
     .doc-section {
@@ -50,53 +49,48 @@
       letter-spacing: 0.2px;
     }
 
-    /* Color-print ready heading box */
+    /* Colored text heading box (no heavy background fill) */
     .doc-heading-box {
-      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
-      color: #ffffff;
-      padding: 10px 14px;
-      border-radius: 6px;
-      border-bottom: 4px solid #f59e0b;
+      background: #ffffff;
+      border-top: 3px solid #1e3a8a;
+      border-bottom: 3px solid #b45309;
+      padding: 8px 12px;
       margin-bottom: 16px;
       text-align: center;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
     }
 
     .doc-heading-box h2 {
-      color: #ffffff;
+      color: #1e3a8a;
       margin: 0;
     }
 
     .doc-heading-box .sub-title {
-      color: #fef3c7;
+      color: #b45309;
       font-weight: 600;
     }
 
     .doc-heading-box .society-full-name {
-      color: #fde68a;
+      color: #1d4ed8;
     }
 
     /* Clean inline editable underlined inputs */
     .inline-input {
       border: none;
-      border-bottom: 1.5px dotted #1e3a8a;
-      background: #eff6ff;
-      color: #0f172a;
+      border-bottom: 1.5px dashed #1e3a8a;
+      background: transparent;
+      color: #1e3a8a;
       font-family: 'Baloo Tamma 2', sans-serif;
       font-size: inherit;
       font-weight: 600;
       padding: 1px 6px;
       margin: 0 2px;
-      border-radius: 2px 2px 0 0;
       min-width: 110px;
       display: inline-block;
     }
 
     .inline-input:focus {
       outline: none;
-      background: #dbeafe;
-      border-bottom: 1.5px solid #1d4ed8;
+      border-bottom: 2px solid #b45309;
     }
 
     .inline-input.wide {
@@ -120,35 +114,29 @@
       min-width: 80px;
     }
 
-    /* Official Color-Print Tables */
+    /* Official Tables (Colored text & borders, no background fill) */
     .official-table {
       width: 100%;
       border-collapse: collapse;
       margin-top: 10px;
       margin-bottom: 14px;
       font-size: 0.9rem;
+      background: #ffffff;
     }
 
     .official-table th,
     .official-table td {
-      border: 1px solid #1e3a8a;
+      border: 1.25px solid #1e3a8a;
       padding: 6px 8px;
       vertical-align: middle;
+      background: #ffffff;
     }
 
     .official-table th {
-      background-color: #1e3a8a;
-      color: #ffffff;
+      color: #1e3a8a;
       font-weight: 700;
       text-align: center;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-
-    .official-table tbody tr:nth-child(even) {
-      background-color: #f0f6ff;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
+      border-bottom: 2px solid #b45309;
     }
 
     .table-input {
@@ -162,8 +150,7 @@
     }
 
     .table-input:focus {
-      outline: 1px solid #2563eb;
-      background: #dbeafe;
+      outline: 1px solid #1e3a8a;
     }
 
     .table-textarea {
@@ -171,22 +158,34 @@
       border: none;
       background: transparent;
       font-family: 'Baloo Tamma 2', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       resize: vertical;
-      min-height: 44px;
+      min-height: 56px;
       padding: 2px 4px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .table-textarea:focus {
-      outline: 1px solid #2563eb;
-      background: #dbeafe;
+      outline: 1px solid #1e3a8a;
     }
 
-    /* Photo upload preview cell */
+    /* Executive Committee (EC) spacious rows & paste-ready photo box */
+    #ecTable th,
+    #ecTable td {
+      padding: 8px 6px;
+    }
+
+    #ecTable tbody tr {
+      min-height: 92px;
+    }
+
+    #ecTable .table-textarea.ec-name-addr {
+      min-height: 76px;
+    }
+
     .photo-box {
-      width: 58px;
-      height: 70px;
+      width: 68px;
+      height: 84px;
       margin: 0 auto;
       border: 1.5px dashed #1e3a8a;
       display: flex;
@@ -195,7 +194,7 @@
       position: relative;
       overflow: hidden;
       cursor: pointer;
-      background: #eff6ff;
+      background: #ffffff;
       border-radius: 3px;
     }
 
@@ -206,11 +205,12 @@
     }
 
     .photo-placeholder {
-      font-size: 10px;
+      font-size: 10.5px;
       text-align: center;
-      color: #1e3a8a;
-      padding: 2px;
-      line-height: 1.2;
+      color: #b45309;
+      font-weight: 600;
+      padding: 3px;
+      line-height: 1.25;
     }
 
     .rule-item {
@@ -244,14 +244,11 @@
 
     .sig-caption {
       color: #1e3a8a;
-      border-left: 4px solid #f59e0b;
+      border-left: 4px solid #b45309;
       padding-left: 8px;
-      background: #eff6ff;
-      padding-top: 3px;
-      padding-bottom: 3px;
-      border-radius: 0 4px 4px 0;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
+      padding-top: 2px;
+      padding-bottom: 2px;
+      background: #ffffff;
     }
 
     /* Custom Toast Notification */
@@ -314,7 +311,7 @@
       }
     }
 
-    /* Color Print Ready Media Styles */
+    /* Colored Text Print (NO Background Graphics) */
     @media print {
       @page {
         size: A4 portrait;
@@ -326,11 +323,6 @@
         margin: 8mm 8mm;
       }
 
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-
       body,
       input,
       select,
@@ -340,10 +332,13 @@
       th,
       td {
         font-family: 'Baloo Tamma 2', sans-serif !important;
+        background: transparent !important;
+        background-image: none !important;
+        box-shadow: none !important;
       }
 
       body {
-        background: #ffffff !important;
+        color: #111827 !important;
         font-size: 10.5pt;
         line-height: 1.55;
       }
@@ -357,9 +352,35 @@
         width: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
-        box-shadow: none !important;
         border-radius: 0 !important;
         border-top: none !important;
+      }
+
+      .doc-heading-box h2,
+      .official-table th,
+      .society-full-name,
+      .sig-caption,
+      .rule-item strong {
+        color: #1e3a8a !important;
+      }
+
+      .doc-heading-box .sub-title,
+      .photo-placeholder {
+        color: #b45309 !important;
+      }
+
+      .doc-heading-box {
+        border-top: 2.5px solid #1e3a8a !important;
+        border-bottom: 2.5px solid #b45309 !important;
+      }
+
+      .official-table th,
+      .official-table td {
+        border-color: #1e3a8a !important;
+      }
+
+      .official-table th {
+        border-bottom: 2px solid #b45309 !important;
       }
 
       .page-break {
@@ -379,33 +400,41 @@
       .landscape-section .official-table {
         width: 100% !important;
         table-layout: fixed;
-        font-size: 8.5pt;
+        font-size: 8.8pt;
       }
 
       .landscape-section .official-table th,
       .landscape-section .official-table td {
         word-wrap: break-word;
         overflow-wrap: break-word;
-        padding: 4px 5px;
+        padding: 7px 6px;
+      }
+
+      #ecTable tbody tr {
+        height: 98px;
+      }
+
+      #ecTable .table-textarea.ec-name-addr {
+        min-height: 80px;
       }
 
       .landscape-section .photo-box {
-        width: 48px;
-        height: 58px;
+        width: 72px;
+        height: 88px;
+        border: 1.5px dashed #1e3a8a !important;
       }
 
       .inline-input {
-        background: #f0f6ff !important;
-        border-bottom: 1.5px solid #1e3a8a !important;
+        border-bottom: 1.25px solid #1e3a8a !important;
         border-radius: 0 !important;
         padding: 0 3px !important;
+        color: #1e3a8a !important;
       }
 
       .table-input,
       .table-textarea {
         appearance: none;
         -webkit-appearance: none;
-        background: transparent !important;
         outline: none !important;
       }
 
@@ -433,10 +462,10 @@
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
       <div>
         <h1 class="text-base sm:text-lg font-bold tracking-wide text-amber-300">
-          ಭಾರತ ಜೋಡೋ ಯುವ ಸಂಘಗಳ ಬೈಲಾ - ಸಂಪಾದಿಸಬಹುದಾದ ಅರ್ಜಿ (Color Print Ready)
+          ಭಾರತ ಜೋಡೋ ಯುವ ಸಂಘಗಳ ಬೈಲಾ - ಸಂಪಾದಿಸಬಹುದಾದ ಅರ್ಜಿ (Colored Text Print)
         </h1>
         <p class="text-xs text-slate-300">
-          ಫಾಂಟ್: Baloo Tamma 2 | ಸದಸ್ಯರ ಹೆಸರು ಎಲ್ಲಾ ಟೇಬಲ್‌ಗಳಿಗೆ Copy/Sync | Landscape Print
+          ಫಾಂಟ್: Baloo Tamma 2 | Background Graphics ಬೇಡ | ಸದಸ್ಯರ ಹೆಸರು Copy/Sync | EC ಫೋಟೋ & ಹೆಚ್ಚಿನ ಸ್ಥಳ
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
@@ -885,7 +914,7 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3 no-print">
-        <span class="text-xs text-gray-600">ಇಲ್ಲಿ ನಮೂದಿಸಿದ ಸದಸ್ಯರ ಹೆಸರು ಎಲ್ಲಾ ಟೇಬಲ್‌ಗಳಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಕಲು ಆಗುತ್ತದೆ.</span>
+        <span class="text-xs text-gray-600">ಪ್ರತಿ ಸಾಲಿಗೆ ಹೆಚ್ಚು ಸ್ಥಳವಿದೆ. ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಬಹುದು ಅಥವಾ ಪ್ರಿಂಟ್‌ನಲ್ಲಿ ಅಂಟಿಸಬಹುದು.</span>
         <div class="flex flex-wrap items-center gap-2">
           <button id="importMembersToEcBtn" type="button" class="px-3 py-1.5 rounded bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold cursor-pointer">
             📥 ನೋಂದಣಿ ವಹಿಯಿಂದ 15 ಹೆಸರು ಆಮದು ಮಾಡಿ
@@ -907,12 +936,12 @@
               <th style="width: 11%;">ಪದನಾಮ</th>
               <th style="width: 18%;">ಹೆಸರು ಮತ್ತು ವಿಳಾಸ</th>
               <th style="width: 9.5%;">ಲಿಂಗ (ಮಹಿಳೆ / ಗಂಡು / ಇತರೆ)</th>
-              <th style="width: 11%;">ಜಾತಿ (SC / ST / Gen / OBC / Minority)</th>
-              <th style="width: 10%;">ಉದ್ಯೋಗ</th>
-              <th style="width: 10%;">ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</th>
-              <th style="width: 11%;">ಆಧಾರ್ ಸಂಖ್ಯೆ</th>
-              <th style="width: 8%;">ಭಾವಚಿತ್ರ</th>
-              <th style="width: 7%;">ಸಹಿ</th>
+              <th style="width: 10.5%;">ಜಾತಿ (SC / ST / Gen / OBC / Minority)</th>
+              <th style="width: 9.5%;">ಉದ್ಯೋಗ</th>
+              <th style="width: 9.5%;">ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</th>
+              <th style="width: 10.5%;">ಆಧಾರ್ ಸಂಖ್ಯೆ</th>
+              <th style="width: 9.5%;">ಭಾವಚಿತ್ರ (ಅಂಟಿಸಿ)</th>
+              <th style="width: 7.5%;">ಸಹಿ</th>
             </tr>
           </thead>
           <tbody id="ecTableBody"></tbody>
@@ -987,7 +1016,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'bjys_bylaw_draft_v8';
+      const STORAGE_KEY = 'bjys_bylaw_draft_v9';
       const DEFAULT_SOCIETY_NAME = 'KAKANUR-GP, BADAMI, BAGALKOTE - BHARATH JODO YUVA SANGHA';
       const DEFAULT_EC_COUNT = 15;
       const DEFAULT_MEMBER_COUNT = 25;
@@ -1183,7 +1212,7 @@
         const defaultRole = data.role || designees[Math.min(index - 1, designees.length - 1)];
         const imgHtml = data.photo
           ? `<img src="${data.photo}" alt="ಭಾವಚಿತ್ರ ${index}" />`
-          : `<span class="photo-placeholder">ಫೋಟೋ<br/>ಹಾಕಿ</span>`;
+          : `<span class="photo-placeholder">ಫೋಟೋ<br/>ಅಂಟಿಸಿ / ಹಾಕಿ</span>`;
 
         tr.innerHTML = `
           <td class="text-center font-semibold ec-sl">${index}</td>
